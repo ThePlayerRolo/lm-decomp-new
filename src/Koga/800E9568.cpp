@@ -175,7 +175,7 @@ void unkEnManager1::fn_800E9CDC() {
 
     fn_800E6ED0(_0);
 
-    u8 invisible = 0;
+    u8 invisible;
     ref.getToolData()->getValue(ref.getEntryIndex(), "invisible", &invisible);
     if (invisible != 0) {
         if (_0 == nullptr) {
