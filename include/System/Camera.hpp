@@ -1,9 +1,8 @@
 #ifndef CAMERA_HPP
 #define CAMERA_HPP
 
-#include "JSystem/JGeometry/JGVec3.hpp"
 #include <dolphin/mtx.h>
-#include <types.h>
+#include <JSystem/JGeometry/JGVec3.hpp>
 
 class Camera {
 public:
@@ -21,7 +20,7 @@ public:
     void fn_80008D58(f64, f64, f64, f64, f64, f64);
     void fn_80009148();
     bool fn_800093EC();
-    static void fn_80009490();
+    static void defaultCamera();
 
     /* 0x000 */ JGeometry::TVec3f _0;
     /* 0x00C */ JGeometry::TVec3f _C;
@@ -41,7 +40,7 @@ public:
     /* 0x0A8 */ f32 _A8;
     /* 0x0AC */ u8 _AC[0x14C - 0xAC];
     /* 0x14C */ Mtx44 _14C;
-    /* 0x18C */ Mtx _18C; // View / Camera possibly?
+    /* 0x18C */ Mtx _18C;
     /* 0x1BC */ Mtx _1BC;
     /* 0x1EC */ u32 mViewportX;
     /* 0x1F0 */ u32 mViewportY;

@@ -4,8 +4,6 @@
 #include "Koga/ToolData.hpp"
 #include "Sato/EnThought.hpp"
 #include "Koga/800E634C.hpp"
-#include "System/Scenes/SceneManager.hpp"
-#include "Unsorted/MoveObj.hpp"
 
 f32 fn_800E6C5C(EnThought* pThought) {
     JGeometry::TVec3f& charPosition = pThought->getCharacter()->getPosition();

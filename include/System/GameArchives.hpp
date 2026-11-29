@@ -35,8 +35,8 @@ public:
     /* 0x10 */ JKRAMCommand* mCommand;
 };
 
-void setGameArc(JKRMemArchive*);
 void destroyArcs(); // stubbed, guess name based on usage
+void setGameArc(JKRMemArchive*);
 JKRMemArchive* getGameArc();
 
 extern AramData sGameboyAramData;

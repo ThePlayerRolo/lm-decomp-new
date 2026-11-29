@@ -29,9 +29,9 @@ public:
     virtual void doBehavior();
 
     // From EnFiniteItem -> EnItemThrowUp -> EnItem -> Koga::CharacterEventObserver
-    virtual bool onCaptureEnd(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithFire(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithWater(Koga::CharacterEvent* msg);
+    virtual bool onCaptureEnd(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithFire(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithWater(Koga::CharacterEvent* pMsg);
 
     // From EnFiniteItem -> EnItemThrowUp -> EnItem
     virtual void initItemParams();

@@ -131,7 +131,7 @@ namespace BootScene {
         sBootSceneState = BOOT_IDLE;
         sBootReady = 0;
         sSystemHeap->becomeCurrentHeap();
-        Camera::fn_80009490();
+        Camera::defaultCamera();
         fn_8005FD80();
         setCurHeapGroupId(8);
         fn_8003EB44();

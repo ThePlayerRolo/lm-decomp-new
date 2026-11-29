@@ -13,8 +13,8 @@ public:
     virtual void doBehaviorInit();
 
     // From AEnSkull -> EnGhostA -> EnemyTypicalStrategy -> Koga::CharacterEventObserver
-    virtual bool onCaptureBegin(Koga::CharacterEvent* msg);
-    virtual bool onCaptureEnd(Koga::CharacterEvent* msg);
+    virtual bool onCaptureBegin(Koga::CharacterEvent* pMsg);
+    virtual bool onCaptureEnd(Koga::CharacterEvent* pMsg);
 
     // From AEnSkull -> EnGhostA
     virtual void EnGhostA_fn_800C8ECC();

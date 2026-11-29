@@ -8,56 +8,56 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[9] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_0_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_1_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_1_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_2_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_2_Behavior
     },
 
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_3_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_3_Behavior
     },
 
     {
-        STRAT_STATE_4, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_4_Init, 
+        STRAT_STATE_4,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_4_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_4_Behavior
     },
 
     {
-        STRAT_STATE_5, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_5_Init, 
+        STRAT_STATE_5,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_5_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_5_Behavior
     },
 
     {
-        STRAT_STATE_102, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_0x102_Init, 
+        STRAT_STATE_102,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_0x102_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_0x102_Behavior
     },
 
     {
-        STRAT_STATE_100, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_0x100_Init, 
+        STRAT_STATE_100,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_0x100_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_0x100_Behavior
     },
 
     {
-        STRAT_STATE_101, 
-        (EnemyStrategyStateFn)&AEnAtUpper::state_0x101_Init, 
+        STRAT_STATE_101,
+        (EnemyStrategyStateFn)&AEnAtUpper::state_0x101_Init,
         (EnemyStrategyStateFn)&AEnAtUpper::state_0x101_Behavior
     },
 };
@@ -170,6 +170,6 @@ bool AEnAtUpper::state_0x101_Behavior() {
 }
 
 
-bool AEnAtUpper::onCollideWithPlayer(Koga::CharacterEvent* msg) {
+bool AEnAtUpper::onCollideWithPlayer(Koga::CharacterEvent* pMsg) {
     return false;
 }

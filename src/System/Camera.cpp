@@ -33,6 +33,7 @@ Camera::Camera(JGeometry::TVec3f param_1) {
     mViewportHeight = 480;
 }
 
+// https://decomp.me/scratch/KRIkT
 void Camera::fn_8000853C() {
     fn_800089DC();
 
@@ -40,6 +41,7 @@ void Camera::fn_8000853C() {
     J3DPSMtx34Copy(_18C, j3dSys.getViewMtx());
 }
 
+// https://decomp.me/scratch/SXnxl
 void Camera::fn_8000858C() {
     MTXLookAt(_18C, _24, _18, _30);
     J3DPSMtx34Copy(_18C, j3dSys.getViewMtx());
@@ -51,7 +53,7 @@ void Camera::fn_800085D8() {
     MTXLightOrtho(_1BC, -4.203125f, 4.203125f, -4.4375f, 4.4375f, 1.75f, 1.75f, 1.75f, 1.75f);
 }
 
-// https://decomp.me/scratch/nIQ3t
+// https://decomp.me/scratch/OgWfC
 void Camera::fn_80008654() {
     MTXPerspective(_14C, _90, _94, _98, _9C);
     GXSetProjection(_14C, GX_PERSPECTIVE);
@@ -74,6 +76,7 @@ void Camera::fn_80008654() {
     fn_80008D58(fVar3, -fVar3, -fVar3 * _94, fVar3 * _94, _98, _9C);
 }
 
+// https://decomp.me/scratch/F62xS
 void Camera::fn_800087D0() {
     MTXPerspective(_14C, _A0, _94, _A4, _A8);
     GXSetProjection(_14C, GX_PERSPECTIVE);
@@ -118,8 +121,8 @@ void Camera::fn_800089DC() {
     _60[2][3] = 0.0f;
 }
 
-// https://decomp.me/scratch/ZpEqR
-void Camera::fn_80009490() {
+// https://decomp.me/scratch/EQMVl
+void Camera::defaultCamera() {
     gCamera = Camera(gZeroVec);
 
     fn_801886D8(gCamera, gCamera._18C);

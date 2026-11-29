@@ -14,9 +14,9 @@ public:
     virtual void doBehaviorInit();
 
     // From EnemyTypicalStrategy -> Koga::CharacterEventObserver
-    virtual bool onCollideWithPlayer(Koga::CharacterEvent* msg);
-    virtual bool onFishingBegin(Koga::CharacterEvent* msg);
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
+    virtual bool onCollideWithPlayer(Koga::CharacterEvent* pMsg);
+    virtual bool onFishingBegin(Koga::CharacterEvent* pMsg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
 
     // ptmf
     bool state_0_Init();

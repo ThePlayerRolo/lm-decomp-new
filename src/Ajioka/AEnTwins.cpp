@@ -6,68 +6,68 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[11] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnTwins::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnTwins::state_0_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnTwins::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnTwins::state_1_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_1_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnTwins::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnTwins::state_2_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_2_Behavior
     },
 
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnTwins::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnTwins::state_3_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_3_Behavior
     },
 
     {
-        STRAT_STATE_4, 
-        (EnemyStrategyStateFn)&AEnTwins::state_4_Init, 
+        STRAT_STATE_4,
+        (EnemyStrategyStateFn)&AEnTwins::state_4_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_4_Behavior
     },
 
     {
-        STRAT_STATE_5, 
-        (EnemyStrategyStateFn)&AEnTwins::state_5_Init, 
+        STRAT_STATE_5,
+        (EnemyStrategyStateFn)&AEnTwins::state_5_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_5_Behavior
     },
 
     {
-        STRAT_STATE_6, 
-        (EnemyStrategyStateFn)&AEnTwins::state_6_Init, 
+        STRAT_STATE_6,
+        (EnemyStrategyStateFn)&AEnTwins::state_6_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_6_Behavior
     },
 
     {
-        STRAT_STATE_7, 
-        (EnemyStrategyStateFn)&AEnTwins::state_7_Init, 
+        STRAT_STATE_7,
+        (EnemyStrategyStateFn)&AEnTwins::state_7_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_7_Behavior
     },
 
     {
-        STRAT_STATE_8, 
-        (EnemyStrategyStateFn)&AEnTwins::state_8_Init, 
+        STRAT_STATE_8,
+        (EnemyStrategyStateFn)&AEnTwins::state_8_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_8_Behavior
     },
 
     {
-        STRAT_STATE_9, 
-        (EnemyStrategyStateFn)&AEnTwins::state_9_Init, 
+        STRAT_STATE_9,
+        (EnemyStrategyStateFn)&AEnTwins::state_9_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_9_Behavior
     },
 
     {
-        STRAT_STATE_A, 
-        (EnemyStrategyStateFn)&AEnTwins::state_A_Init, 
+        STRAT_STATE_A,
+        (EnemyStrategyStateFn)&AEnTwins::state_A_Init,
         (EnemyStrategyStateFn)&AEnTwins::state_A_Behavior
     },
 };
@@ -186,19 +186,19 @@ bool AEnTwins::state_A_Behavior() {
 
 
 
-bool AEnTwins::onCollideWithPlayer(Koga::CharacterEvent* msg) {
+bool AEnTwins::onCollideWithPlayer(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnTwins::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+bool AEnTwins::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnTwins::onFishingBegin(Koga::CharacterEvent* msg) {
+bool AEnTwins::onFishingBegin(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnTwins::onEnteredFlashlightBeam(Koga::CharacterEvent* msg) {
+bool AEnTwins::onEnteredFlashlightBeam(Koga::CharacterEvent* pMsg) {
     return true;
 }
 

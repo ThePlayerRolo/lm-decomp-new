@@ -13,16 +13,16 @@ public:
     virtual void doBehavior();
     virtual void doBehaviorInit();
 
-    
+
     // From AEnKaguBase -> Koga::CharacterEventObserver
-    virtual bool onSprayedWithWater(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithFire(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithIce(Koga::CharacterEvent* msg);
+    virtual bool onSprayedWithWater(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithFire(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithIce(Koga::CharacterEvent* pMsg);
 
     // Ptmf table
     bool state_0_Init();
     bool state_0_Behavior();
-    
+
     bool state_2_Init();
     bool state_2_Behavior();
 };

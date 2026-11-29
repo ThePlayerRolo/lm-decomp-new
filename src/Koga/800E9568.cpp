@@ -175,20 +175,18 @@ void unkEnManager1::fn_800E9CDC() {
 
     fn_800E6ED0(_0);
 
-    u8 invisible;
+    u8 invisible = 0;
     ref.getToolData()->getValue(ref.getEntryIndex(), "invisible", &invisible);
     if (invisible != 0) {
         if (_0 == nullptr) {
             cTemp = _0->getCharacter();
         }
-        cTemp->mAlpha1 = 0;
-        cTemp->mAlpha2 = 0;
+        cTemp->setInvisible();
     } else {
         if (_0 == nullptr) {
             cTemp = _0->getCharacter();
         }
-        cTemp->mAlpha1 = -1;
-        cTemp->mAlpha2 = -1;
+        cTemp->setVisible();
     }
 }
 

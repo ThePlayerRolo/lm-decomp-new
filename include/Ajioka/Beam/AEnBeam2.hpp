@@ -4,7 +4,7 @@
 #include "Ajioka/Beam/AEnBeamBase.hpp"
 
 class AEnBeam2: public AEnBeamBase {
-public: 
+public:
     AEnBeam2();
     virtual ~AEnBeam2();
 
@@ -16,7 +16,7 @@ public:
     virtual void doBehaviorInit();
 
     // From Koga::CharacterEventObserver
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
 
     // From AEnZakoBase
     virtual void AEnZakoBase_fn_800F5F4C();
@@ -25,7 +25,7 @@ public:
     // From AEnBeamBase
     virtual void AEnBeamBase_fn_800F6DF8();
     virtual void AEnBeamBase_fn_800F700C();
-    
+
     // From this class
     virtual void AEnBeam2_fn_800FA11C();
 

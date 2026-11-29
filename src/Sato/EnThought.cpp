@@ -131,8 +131,7 @@ void EnThought::reset() {
                 character->mAlpha1 = invisible;
                 character->mAlpha2 = invisible;
             } else {
-                character->mAlpha1 = 255;
-                character->mAlpha2 = 255;
+                character->setVisible();
             }
         }
     }

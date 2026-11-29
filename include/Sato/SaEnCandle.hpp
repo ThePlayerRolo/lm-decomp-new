@@ -12,8 +12,8 @@ public:
     virtual void doBehaviorInit();
 
     // From EnemyTypicalStrategy -> Koga::CharacterEventObserver
-    virtual bool onCaptureBegin(Koga::CharacterEvent* msg);
-    virtual bool onCaptureEnd(Koga::CharacterEvent* msg);
+    virtual bool onCaptureBegin(Koga::CharacterEvent* pMsg);
+    virtual bool onCaptureEnd(Koga::CharacterEvent* pMsg);
 
     // ptmf
     bool state_0_Init();

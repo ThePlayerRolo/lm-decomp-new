@@ -7,75 +7,75 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[12] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnHustler::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnHustler::state_0_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnHustler::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnHustler::state_1_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_1_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnHustler::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnHustler::state_2_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_2_Behavior
     },
 
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnHustler::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnHustler::state_3_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_3_Behavior
     },
 
     {
-        STRAT_STATE_4, 
-        (EnemyStrategyStateFn)&AEnHustler::state_4_Init, 
+        STRAT_STATE_4,
+        (EnemyStrategyStateFn)&AEnHustler::state_4_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_4_Behavior
     },
 
     {
-        STRAT_STATE_5, 
-        (EnemyStrategyStateFn)&AEnHustler::state_5_Init, 
+        STRAT_STATE_5,
+        (EnemyStrategyStateFn)&AEnHustler::state_5_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_5_Behavior
     },
 
     {
-        STRAT_STATE_6, 
-        (EnemyStrategyStateFn)&AEnHustler::state_6_Init, 
+        STRAT_STATE_6,
+        (EnemyStrategyStateFn)&AEnHustler::state_6_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_6_Behavior
     },
 
     {
-        STRAT_STATE_7, 
-        (EnemyStrategyStateFn)&AEnHustler::state_7_Init, 
+        STRAT_STATE_7,
+        (EnemyStrategyStateFn)&AEnHustler::state_7_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_7_Behavior
     },
 
     {
-        STRAT_STATE_8, 
-        (EnemyStrategyStateFn)&AEnHustler::state_8_Init, 
+        STRAT_STATE_8,
+        (EnemyStrategyStateFn)&AEnHustler::state_8_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_8_Behavior
     },
 
     {
-        STRAT_STATE_9, 
-        (EnemyStrategyStateFn)&AEnHustler::state_9_Init, 
+        STRAT_STATE_9,
+        (EnemyStrategyStateFn)&AEnHustler::state_9_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_9_Behavior
     },
 
     {
-        STRAT_STATE_A, 
-        (EnemyStrategyStateFn)&AEnHustler::state_A_Init, 
+        STRAT_STATE_A,
+        (EnemyStrategyStateFn)&AEnHustler::state_A_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_A_Behavior
     },
-    
+
 
     {
-        STRAT_STATE_B, 
-        (EnemyStrategyStateFn)&AEnHustler::state_B_Init, 
+        STRAT_STATE_B,
+        (EnemyStrategyStateFn)&AEnHustler::state_B_Init,
         (EnemyStrategyStateFn)&AEnHustler::state_B_Behavior
     },
 };
@@ -203,27 +203,27 @@ bool AEnHustler::state_B_Behavior() {
     return true;
 }
 
-bool AEnHustler::onCollideWithPlayer(Koga::CharacterEvent* msg) {
+bool AEnHustler::onCollideWithPlayer(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
 
-bool AEnHustler::vt_18(Koga::CharacterEvent* msg) {
+bool AEnHustler::vt_18(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool AEnHustler::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+bool AEnHustler::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnHustler::onFishingBegin(Koga::CharacterEvent* msg) {
+bool AEnHustler::onFishingBegin(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnHustler::onEnteredFlashlightBeam(Koga::CharacterEvent* msg) {
+bool AEnHustler::onEnteredFlashlightBeam(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnHustler::vt_48(Koga::CharacterEvent* msg) {
+bool AEnHustler::vt_48(Koga::CharacterEvent* pMsg) {
     return false;
 }

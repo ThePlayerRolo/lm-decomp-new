@@ -43,11 +43,12 @@ bool EnZako::attachPathData() {
     ToolDataRef temp = getToolDataRef();
     const char* pathName;
 
-    if (!ToolDataRef::getValue(&temp, "path_name", &pathName)) {
-        return false;
-    }
 
-    mPathData.attach(Koga::GameModeUtil::getPathResource(pathName));
+    if (!temp.isValid() || !(temp.getToolData()->getValue(temp.getEntryIndex(), "path_name", &pathName)))  {
+        return false;
+    } else {
+        mPathData.attach(Koga::GameModeUtil::getPathResource(pathName));
+    }
 
     return true;
 }

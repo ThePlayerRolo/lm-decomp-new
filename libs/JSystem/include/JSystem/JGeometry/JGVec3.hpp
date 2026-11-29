@@ -304,5 +304,4 @@ typedef TVec3<f32> TVec3f;
 #define CONVERT_VEC_REF(vec) *(JGeometry::TVec3f*)&vec
 #define CONVERT_VEC_PTR(vec) (JGeometry::TVec3f*)vec
 
-
 #endif

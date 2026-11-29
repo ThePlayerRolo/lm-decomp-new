@@ -6,19 +6,18 @@
 #include "Koga/ParamInst.hpp"
 #include "Koga/Params.hpp"
 
-class EnThrowUpParams {
+class EnThrowUpParams : public TParams {
 public:
     EnThrowUpParams() :
-        mParams(""),
-        PARAM_INIT(sGravity, 3.0f),
-        PARAM_INIT(sResistance, 0.0009f),
-        PARAM_INIT(sFriction, 0.6f),
-        PARAM_INIT(sReflect, 0.6f),
-        PARAM_INIT(sEpsilon, 1.0f),
-        PARAM_INIT(sAccelResistance, 0.5f)
+        TParams(""),
+        PARAM_INIT_THIS(sGravity, 3.0f),
+        PARAM_INIT_THIS(sResistance, 0.0009f),
+        PARAM_INIT_THIS(sFriction, 0.6f),
+        PARAM_INIT_THIS(sReflect, 0.6f),
+        PARAM_INIT_THIS(sEpsilon, 1.0f),
+        PARAM_INIT_THIS(sAccelResistance, 0.5f)
     {}
 
-    /* 0x00 */ TParams mParams;
     /* 0x0C */ TParamT<f32> sGravity;
     /* 0x20 */ TParamT<f32> sResistance;
     /* 0x34 */ TParamT<f32> sFriction;

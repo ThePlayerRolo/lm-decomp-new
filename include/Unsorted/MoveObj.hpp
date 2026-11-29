@@ -109,7 +109,7 @@ public:
 
     /* 0x53C */ JAIAnimeSound mAnimeSound;
 
-    /* 0x5D4 */ u8 _5D4[0x788 - 0x5d4];
+    /* 0x5D4 */ u8 _5D4[0x788 - 0x5D4];
 
     /* 0x788 */ s32 _788;
 };

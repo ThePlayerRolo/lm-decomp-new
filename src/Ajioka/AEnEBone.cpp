@@ -30,9 +30,9 @@ static EnemyStrategyState enemiesStates[3] = {
     },
 };
 
-static s32 flyFramesDuration = 61;
+static s32 sFlyFramesDuration = 61;
 static f32 lbl_804D4AFC = 2.0f;
-static f32 flyGravity = 0.8f;
+static f32 sFlyGravity = 0.8f;
 
 static Vec sStartPosition = { -3300, 100, -2800 };
 
@@ -54,10 +54,9 @@ void AEnEBone::doBehaviorInit() {
 
 bool AEnEBone::state_0_Init() {
     EnZako* zako = getZako();
-    Character* enemy = zako->getCharacter();
+    Character* character = zako->getCharacter();
 
-    enemy->mAlpha1 = -1;
-    enemy->mAlpha2 = -1;
+    character->setVisible();
     zako->getCharacter()->_40 &= ~0xC400;
     zako->fn_800BF384();
 
@@ -76,13 +75,13 @@ bool AEnEBone::state_1_Init() {
 
     velocity.sub(CONVERT_VEC_REF(sStartPosition), zako->getCharacter()->mPosition);
 
-    velocity.x /= flyFramesDuration;
+    velocity.x /= sFlyFramesDuration;
 
-    f32 vy = velocity.y / flyFramesDuration;
-    f32 h = 0.5f * (flyGravity * flyFramesDuration);
+    f32 vy = velocity.y / sFlyFramesDuration;
+    f32 h = 0.5f * (sFlyGravity * sFlyFramesDuration);
     velocity.y = vy + h;
 
-    velocity.z /= flyFramesDuration;
+    velocity.z /= sFlyFramesDuration;
 
     zako->getCharacter()->setVelocity(velocity);
     s16 angle = atan2BAM(velocity.z, velocity.x);
@@ -95,26 +94,23 @@ bool AEnEBone::state_1_Init() {
 
 bool AEnEBone::state_1_Behavior() {
     EnZako* zako = getZako();
-    JGeometry::TVec3f vel(zako->getCharacter()->mVelocity);
-    vel.y -= flyGravity;
+    JGeometry::TVec3f vel(zako->getCharacter()->getVelocity());
+    vel.y -= sFlyGravity;
 
     zako->getCharacter()->setVelocity(vel);
 
-    f32 timer = mTimer;
-    f32 frames = flyFramesDuration;
-    f32 v1 = lbl_804D4AFC * timer;
-    f32 v2 = v1 / frames;
+    f32 scale = (lbl_804D4AFC * mTimer) / sFlyFramesDuration;
 
     Character* chr = zako->getCharacter();
 
-    f32 z = v2;
-    f32 y = v2;
-    f32 x = v2;
+    f32 z = scale;
+    f32 y = scale;
+    f32 x = scale;
     chr->mScale.z = z;
     chr->mScale.y = y;
     chr->mScale.x = x;
 
-    if (mTimer >= flyFramesDuration) {
+    if (mTimer >= sFlyFramesDuration) {
         setNextState(2);
     }
 
@@ -134,7 +130,7 @@ bool AEnEBone::state_2_Behavior() {
     return true;
 }
 
-bool AEnEBone::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+bool AEnEBone::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     if (mCurrentState != 0) {
         fn_800F4374(getZako(), 0, -1);
     }

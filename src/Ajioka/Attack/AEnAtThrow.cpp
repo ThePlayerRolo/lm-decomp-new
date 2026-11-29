@@ -6,44 +6,44 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[7] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnAtThrow::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnAtThrow::state_0_Init,
         (EnemyStrategyStateFn)&AEnAtThrow::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnAtThrow::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnAtThrow::state_1_Init,
         (EnemyStrategyStateFn)&AEnAtThrow::state_1_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnAtThrow::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnAtThrow::state_2_Init,
         (EnemyStrategyStateFn)&AEnAtThrow::state_2_Behavior
     },
 
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnAtThrow::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnAtThrow::state_3_Init,
         (EnemyStrategyStateFn)&AEnAtThrow::state_3_Behavior
     },
 
     {
-        STRAT_STATE_102, 
-        (EnemyStrategyStateFn)&AEnAtThrow::state_0x102_Init, 
+        STRAT_STATE_102,
+        (EnemyStrategyStateFn)&AEnAtThrow::state_0x102_Init,
         (EnemyStrategyStateFn)&AEnAtThrow::state_0x102_Behavior
     },
 
     {
-        STRAT_STATE_100, 
-        (EnemyStrategyStateFn)&AEnAtThrow::state_0x100_Init, 
+        STRAT_STATE_100,
+        (EnemyStrategyStateFn)&AEnAtThrow::state_0x100_Init,
         (EnemyStrategyStateFn)&AEnAtThrow::state_0x100_Behavior
     },
 
     {
-        STRAT_STATE_101, 
-        (EnemyStrategyStateFn)&AEnAtThrow::state_0x101_Init, 
+        STRAT_STATE_101,
+        (EnemyStrategyStateFn)&AEnAtThrow::state_0x101_Init,
         (EnemyStrategyStateFn)&AEnAtThrow::state_0x101_Behavior
     },
 };
@@ -141,27 +141,27 @@ bool AEnAtThrow::state_0x101_Behavior() {
 
 // From EnAttackBase -> Koga::CharacterEventObserver
 
-bool AEnAtThrow::onCollideWithPlayer(Koga::CharacterEvent* msg) {
+bool AEnAtThrow::onCollideWithPlayer(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnAtThrow::vt_18(Koga::CharacterEvent* msg) {
+bool AEnAtThrow::vt_18(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnAtThrow::onSprayedWithWater(Koga::CharacterEvent* msg) {
+bool AEnAtThrow::onSprayedWithWater(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnAtThrow::onSprayedWithFire(Koga::CharacterEvent* msg) {
+bool AEnAtThrow::onSprayedWithFire(Koga::CharacterEvent* pMsg) {
     return false;
 }
-bool AEnAtThrow::onSprayedWithIce(Koga::CharacterEvent* msg) {
+bool AEnAtThrow::onSprayedWithIce(Koga::CharacterEvent* pMsg) {
     return false;
 }
-bool AEnAtThrow::onFishingBegin(Koga::CharacterEvent* msg) {
+bool AEnAtThrow::onFishingBegin(Koga::CharacterEvent* pMsg) {
     return false;
 }
-bool AEnAtThrow::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+bool AEnAtThrow::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     return false;
 }

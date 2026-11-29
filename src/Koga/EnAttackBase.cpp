@@ -23,8 +23,8 @@ void EnAttackBase::EnAttackBase_fn_800DDD5C(void*) {
 }
 
 
-bool EnAttackBase::EnAttackBase_fn_800DDDD8(const char* filePath) {
-    return vt_70()->mParams.load(filePath, getGameArc());
+bool EnAttackBase::loadAttackParams(const char* pFilePath) {
+    return vt_70()->load(pFilePath, getGameArc());
 }
 
 void EnAttackBase::sendAttack() {

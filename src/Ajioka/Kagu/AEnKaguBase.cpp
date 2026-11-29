@@ -14,28 +14,28 @@ static char lbl_804D412C[] = "CLOSE";
 
 static EnemyStrategyState enemiesStates[4] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnKaguBase::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnKaguBase::state_0_Init,
         (EnemyStrategyStateFn)&AEnKaguBase::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnKaguBase::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnKaguBase::state_1_Init,
         (EnemyStrategyStateFn)&AEnKaguBase::state_1_Behavior
     },
 
-    
+
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnKaguBase::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnKaguBase::state_2_Init,
         (EnemyStrategyStateFn)&AEnKaguBase::state_2_Behavior
     },
 
-    
+
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnKaguBase::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnKaguBase::state_3_Init,
         (EnemyStrategyStateFn)&AEnKaguBase::state_3_Behavior
     },
 };
@@ -102,24 +102,24 @@ bool AEnKaguBase::state_3_Behavior() {
 
 
 // Koga::CharacterEventObserver
-bool AEnKaguBase::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+bool AEnKaguBase::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool AEnKaguBase::onSprayedWithWater(Koga::CharacterEvent* msg) {
+bool AEnKaguBase::onSprayedWithWater(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool AEnKaguBase::onSprayedWithFire(Koga::CharacterEvent* msg) {
+bool AEnKaguBase::onSprayedWithFire(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool AEnKaguBase::onSprayedWithIce(Koga::CharacterEvent* msg) {
+bool AEnKaguBase::onSprayedWithIce(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
 
-bool AEnKaguBase::onPlayerTapped(Koga::CharacterEvent* msg) {
+bool AEnKaguBase::onPlayerTapped(Koga::CharacterEvent* pMsg) {
     return true;
 }
 

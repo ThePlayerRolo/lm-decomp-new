@@ -13,12 +13,11 @@
 class ToolDataRef;
 class EnThought;
 
-class EnemyParam {
+class EnemyParam : public TParams {
     public:
         EnemyParam();
 
     public:
-        /* 0x000 */ TParams mParams;
         /* 0x00C */ TParamT<s32> mLife;
         /* 0x020 */ TParamT<s32> mHitDamage;
         /* 0x034 */ TParamT<s32> mSpeed;

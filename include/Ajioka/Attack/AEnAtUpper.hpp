@@ -13,7 +13,7 @@ public:
     virtual void doBehaviorInit();
 
     // From EnAttackBase -> Koga::CharacterEventObserver
-    virtual bool onCollideWithPlayer(Koga::CharacterEvent* msg);
+    virtual bool onCollideWithPlayer(Koga::CharacterEvent* pMsg);
 
     // ptmf
     bool state_0_Init();

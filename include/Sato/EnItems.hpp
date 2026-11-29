@@ -1,14 +1,13 @@
 #ifndef EN_ITEMS_HPP
 #define EN_ITEMS_HPP
 
-#include "JSystem/JUtility/JUTColor.hpp"
-#include "Koga/800E634C.hpp"
 #include "Koga/CharacterEventObserver.hpp"
 #include "Koga/ToolData.hpp"
 #include "Sato/EnemyStrategy.hpp"
 #include "Sato/SaEnGenUtility.hpp"
 #include "Koga/EnCondStrategies.hpp"
 #include "Koga/EnThrowUp.hpp"
+#include <JSystem/JUtility/JUTColor.hpp>
 
 class EnItem : public EnemyStrategy, public Koga::CharacterEventObserver {
 public:
@@ -20,8 +19,8 @@ public:
     virtual void doBehaviorInit(); // fn_800CFBC0
 
     // From Koga::CharacterEventObserver
-    virtual bool onCaptureEnd(Koga::CharacterEvent* msg); // fn_800D04A4
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg); // fn_800CFC6C
+    virtual bool onCaptureEnd(Koga::CharacterEvent* pMsg); // fn_800D04A4
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg); // fn_800CFC6C
 
     // From this class
     virtual void initItemParams();
@@ -54,11 +53,11 @@ public:
     /* 0x18 */ CondAlwaysTrue mAlwaysTrueCond;
     /* 0x2C */ EnCondStrategies mCondStrategies;
     /* 0x74 */ CondAppearAlpha mAppearAlphaCond;
-    /* 0x88 */ EnemyStrategy* _88;
-    /* 0x8C */ EnemyStrategy* _8C;
+    /* 0x88 */ EnemyStrategy* mCondStrategy;
+    /* 0x8C */ EnemyStrategy* mAppearStrategy;
     /* 0x90 */ bool _90;
     /* 0x91 */ u8 _91;
-    /* 0x94 */ s32 _94;
+    /* 0x94 */ s32 mFlags;
     /* 0x98 */ ToolDataRef _98;
 };
 
@@ -104,6 +103,107 @@ public:
     /* 0x1D4 */ TParamT<s32> mLife;
     /* 0x1E8 */ TParamT<s32> mBlinkFeq;
     /* 0x1FC */ TParamT<s32> mBlinkLife;
+};
+
+
+class EnKeyParams : public TParams {
+public:
+    EnKeyParams() :
+        TParams("/param/th/EnKey.prm"),
+        PARAM_INIT_THIS(sIgnoreColFrame, 10.0f)
+    { }
+
+    f32 getIgnoreColFrame() const {
+        return sIgnoreColFrame.get();
+    }
+public:
+    /* 0xC */ TParamT<f32> sIgnoreColFrame;
+};
+
+class EnKey : public EnFiniteItem {
+public:
+    EnKey();
+    virtual ~EnKey() {};
+
+    // From EnFiniteItem -> EnItemThrowUp -> EnItem -> Koga::CharacterEventObserver
+    virtual bool onCaptureEnd(Koga::CharacterEvent* pMsg);
+
+    // From EnFiniteItem -> EnItemThrowUp -> EnItem
+    virtual void initItemParams();
+    virtual void EnItem_fn_800D00A8();
+    virtual void EnItem_fn_800D00AC();
+    virtual void EnItem_fn_800D00B0();
+
+    // From EnFiniteItem -> EnItemThrowUp
+    virtual void onThrowUp();
+
+    // From EnJewel -> EnFiniteItem
+    virtual bool EnFiniteItem_fn_800D1318();
+public:
+    static EnKeyParams sParams;
+public:
+    /* 0x210 */ bool _210;
+};
+
+class EnMarioItem : public EnFiniteItem {
+public:
+    EnMarioItem() :
+        mItemParams("/param/th/EnItem.prm"),
+        PARAM_INIT_EXT(mItemParams, mFlagOnId, 0)
+    { };
+
+    virtual ~EnMarioItem() {};
+
+    // From EnFiniteItem -> EnItemThrowUp -> EnItem
+    virtual void initItemParams();
+    virtual void EnItem_fn_800D00A8();
+    virtual void EnItem_fn_800D00AC();
+    virtual void EnItem_fn_800D00B0();
+
+    // From EnFiniteItem -> EnItemThrowUp
+    virtual void onThrowUp();
+
+    // From EnJewel -> EnFiniteItem
+    virtual bool EnFiniteItem_fn_800D1318();
+
+    /* 0x210 */ u32 _210;
+    /* 0x214 */ TParams mItemParams;
+    /* 0x220 */ TParamT<u8> mFlagOnId;
+};
+
+class EnNegativeItemParams : public TParams {
+public:
+    EnNegativeItemParams() :
+        TParams("/param/th/EnNegativeItem.prm"),
+        PARAM_INIT_THIS(mScaleRatio, 0.3f),
+        PARAM_INIT_THIS(mScaleFrame, 300),
+        PARAM_INIT_THIS(mTailColor, JUtility::TColor(255, 0, 200, 255)),
+        PARAM_INIT_THIS(mTailLife, 30)
+    { }
+public:
+    /* 0x0C */ TParamT<f32> mScaleRatio;
+    /* 0x20 */ TParamT<s32> mScaleFrame;
+    /* 0x34 */ TParamT<JUtility::TColor> mTailColor;
+    /* 0x48 */ TParamT<s32> mTailLife;
+};
+
+class EnNegativeItem : public EnFiniteItem {
+public:
+    EnNegativeItem() {};
+    virtual ~EnNegativeItem() {};
+
+    // From EnFiniteItem -> EnItemThrowUp -> EnItem
+    virtual void initItemParams();
+    virtual void EnItem_fn_800D00A8();
+    virtual void EnItem_fn_800D00AC();
+    virtual void EnItem_fn_800D00B0();
+
+    // From EnFiniteItem -> EnItemThrowUp
+    virtual void onThrowUp();
+public:
+    static EnNegativeItemParams sParams;
+public:
+    /* 0x210 */ u8 mTrail[0x258 - 0x210]; // TODO: Is currently undecompiled class
 };
 
 class EnHeartItem : public EnFiniteItem {
@@ -168,7 +268,7 @@ public:
 
 
     // From EnJewel -> EnFiniteItem -> EnItemThrowUp -> EnItem -> Koga::CharacterEventObserver
-    virtual bool onCaptureEnd(Koga::CharacterEvent* msg);
+    virtual bool onCaptureEnd(Koga::CharacterEvent* pMsg);
 
     // From EnJewel -> EnFiniteItem -> EnItemThrowUp -> EnItem
     virtual void initItemParams();
@@ -191,107 +291,6 @@ public:
 
     // From EnJewel -> EnFiniteItem
     virtual bool EnFiniteItem_fn_800D1318();
-};
-
-class EnNegativeItemParams {
-public:
-    EnNegativeItemParams() :
-        mParams("/param/th/EnNegativeItem.prm"),
-        PARAM_INIT(mScaleRatio, 0.3f),
-        PARAM_INIT(mScaleFrame, 300),
-        PARAM_INIT(mTailColor, JUtility::TColor(255, 0, 200, 255)),
-        PARAM_INIT(mTailLife, 30)
-    { }
-public:
-    /* 0x00 */ TParams mParams;
-    /* 0x0C */ TParamT<f32> mScaleRatio;
-    /* 0x20 */ TParamT<s32> mScaleFrame;
-    /* 0x34 */ TParamT<JUtility::TColor> mTailColor;
-    /* 0x48 */ TParamT<s32> mTailLife;
-};
-
-class EnNegativeItem : public EnFiniteItem {
-public:
-    EnNegativeItem() {};
-    virtual ~EnNegativeItem() {};
-
-    // From EnFiniteItem -> EnItemThrowUp -> EnItem
-    virtual void initItemParams();
-    virtual void EnItem_fn_800D00A8();
-    virtual void EnItem_fn_800D00AC();
-    virtual void EnItem_fn_800D00B0();
-
-    // From EnFiniteItem -> EnItemThrowUp
-    virtual void onThrowUp();
-public:
-    static EnNegativeItemParams sParams;
-public:
-};
-
-class EnMarioItem : public EnFiniteItem {
-public:
-    EnMarioItem() :
-        mItemParams("/param/th/EnItem.prm"),
-        PARAM_INIT_2(mItemParams, mFlagOnId, 0)
-    { };
-
-    virtual ~EnMarioItem() {};
-
-    // From EnFiniteItem -> EnItemThrowUp -> EnItem
-    virtual void initItemParams();
-    virtual void EnItem_fn_800D00A8();
-    virtual void EnItem_fn_800D00AC();
-    virtual void EnItem_fn_800D00B0();
-
-    // From EnFiniteItem -> EnItemThrowUp
-    virtual void onThrowUp();
-
-    // From EnJewel -> EnFiniteItem
-    virtual bool EnFiniteItem_fn_800D1318();
-
-    /* 0x210 */ u32 _210;
-    /* 0x214 */ TParams mItemParams;
-    /* 0x220 */ TParamT<u8> mFlagOnId;
-};
-
-class EnKeyParams {
-public:
-    EnKeyParams() :
-        mParams("/param/th/EnKey.prm"),
-        PARAM_INIT(sIgnoreColFrame, 10.0f)
-    { }
-
-    f32 getIgnoreColFrame() const {
-        return sIgnoreColFrame.get();
-    }
-public:
-    /* 0x0 */ TParams mParams;
-    /* 0xC */ TParamT<f32> sIgnoreColFrame;
-};
-
-class EnKey : public EnFiniteItem {
-public:
-    EnKey();
-    virtual ~EnKey() {};
-
-    // From EnFiniteItem -> EnItemThrowUp -> EnItem -> Koga::CharacterEventObserver
-    virtual bool onCaptureEnd(Koga::CharacterEvent* msg);
-
-    // From EnFiniteItem -> EnItemThrowUp -> EnItem
-    virtual void initItemParams();
-    virtual void EnItem_fn_800D00A8();
-    virtual void EnItem_fn_800D00AC();
-    virtual void EnItem_fn_800D00B0();
-
-    // From EnFiniteItem -> EnItemThrowUp
-    virtual void onThrowUp();
-
-    // From EnJewel -> EnFiniteItem
-    virtual bool EnFiniteItem_fn_800D1318();
-public:
-    static EnKeyParams sParams;
-public:
-    /* 0x210 */ bool _210;
 };
 
 #endif

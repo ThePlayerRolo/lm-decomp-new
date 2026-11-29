@@ -42,54 +42,54 @@ namespace Koga {
 
     class CharacterEventObserver : public Observer< CharacterEvent, bool > {
     public:
-        /* 0x08 */ virtual bool receiveMessage(CharacterEvent* msg);
+        /* 0x08 */ virtual bool receiveMessage(CharacterEvent* pMsg);
 
         /* Called while the actor is inside the flashlight cone. */
-        /* 0x0C */ virtual bool onEnteredFlashlightBeam(CharacterEvent* msg);
+        /* 0x0C */ virtual bool onEnteredFlashlightBeam(CharacterEvent* pMsg);
 
         /* Called when the actor's HP hits 0 while being fished. */
-        /* 0x10 */ virtual bool onCaptureBegin(CharacterEvent* msg);
+        /* 0x10 */ virtual bool onCaptureBegin(CharacterEvent* pMsg);
         /* Called when the actor has been sucked into the Poltergust. */
-        /* 0x14 */ virtual bool onCaptureEnd(CharacterEvent* msg);
+        /* 0x14 */ virtual bool onCaptureEnd(CharacterEvent* pMsg);
 
         /* TODO: What does this do? */
         /* Seems to be related to when an actor (like a ghost) disappears.
         (in the gold ghost's case its either due to the player  stunning it and not sucking it or running away from it for too long.)
         */
-        /* 0x18 */ virtual bool vt_18(CharacterEvent* msg);
+        /* 0x18 */ virtual bool vt_18(CharacterEvent* pMsg);
 
         /* Called when the actor collides with the player. */
-        /* 0x1C */ virtual bool onCollideWithPlayer(CharacterEvent* msg);
+        /* 0x1C */ virtual bool onCollideWithPlayer(CharacterEvent* pMsg);
 
         /* Called when the actor is exposed to fire. */
-        /* 0x20 */ virtual bool onSprayedWithFire(CharacterEvent* msg);
+        /* 0x20 */ virtual bool onSprayedWithFire(CharacterEvent* pMsg);
         /* Called when the actor is exposed to ice. */
-        /* 0x24 */ virtual bool onSprayedWithIce(CharacterEvent* msg);
+        /* 0x24 */ virtual bool onSprayedWithIce(CharacterEvent* pMsg);
         /* Called when the actor is exposed to water. */
-        /* 0x28 */ virtual bool onSprayedWithWater(CharacterEvent* msg);
+        /* 0x28 */ virtual bool onSprayedWithWater(CharacterEvent* pMsg);
 
         /* Called when the actor is hit with a fire elemental ball. */
-        /* 0x2C */ virtual bool onHitWithFireBall(CharacterEvent* msg);
+        /* 0x2C */ virtual bool onHitWithFireBall(CharacterEvent* pMsg);
         /* Called when the actor is hit with an ice elemental ball. */
-        /* 0x30 */ virtual bool onHitWithIceBall(CharacterEvent* msg);
+        /* 0x30 */ virtual bool onHitWithIceBall(CharacterEvent* pMsg);
         /* Called when the actor is hit with a water elemental ball. */
-        /* 0x34 */ virtual bool onHitWithWaterBall(CharacterEvent* msg);
+        /* 0x34 */ virtual bool onHitWithWaterBall(CharacterEvent* pMsg);
 
         /* Called when the actor is hooked by the Poltergust. */
-        /* 0x38 */ virtual bool onFishingBegin(CharacterEvent* msg);
+        /* 0x38 */ virtual bool onFishingBegin(CharacterEvent* pMsg);
 
         /* Called when the player leaves the actor's current room. */
-        /* 0x3C */ virtual bool onPlayerLeftRoom(CharacterEvent* msg);
+        /* 0x3C */ virtual bool onPlayerLeftRoom(CharacterEvent* pMsg);
         /* Called when the player enters the actor's current room. */
-        /* 0x40 */ virtual bool onPlayerEnteredRoom(CharacterEvent* msg);
+        /* 0x40 */ virtual bool onPlayerEnteredRoom(CharacterEvent* pMsg);
 
         /* Called when the player presses the A button on the actor; treasure chests only? */
-        /* 0x44 */ virtual bool onPlayerTapped(CharacterEvent* msg);
+        /* 0x44 */ virtual bool onPlayerTapped(CharacterEvent* pMsg);
 
         /* TODO: What does this do?
             Seems to be whenever the player is close enough to the actor so it loads..
         */
-        /* 0x48 */ virtual bool vt_48(CharacterEvent* msg);
+        /* 0x48 */ virtual bool vt_48(CharacterEvent* pMsg);
     };
 }  // namespace Koga
 

@@ -35,7 +35,10 @@ public:
 #define PARAM_INIT(member, defaultValue)                                       \
 	member(&mParams, defaultValue, #member, member.calcKeyCode(#member))
 
-// TODO: Better name
-#define PARAM_INIT_2(params, member, defaultValue)                                       \
+#define PARAM_INIT_THIS(member, defaultValue)                                       \
+	member(this, defaultValue, #member, member.calcKeyCode(#member))
+
+#define PARAM_INIT_EXT(params, member, defaultValue)                                       \
 	member(&params, defaultValue, #member, member.calcKeyCode(#member))
+
 #endif

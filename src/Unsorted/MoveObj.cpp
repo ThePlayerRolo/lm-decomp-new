@@ -42,8 +42,8 @@ u16 MoveObj::fn_80067D3C(u16 val) {
     return ActorData::checkFlags(get_3C(), val);
 }
 
-bool MoveObj::fn_800681E8(const char* name) {
-    s32 index = fn_8006A4E8(get_3C(), name);
+bool MoveObj::fn_800681E8(const char* pName) {
+    s32 index = fn_8006A4E8(get_3C(), pName);
 
     if (index == -1) {
         return false;
@@ -62,12 +62,12 @@ void MoveObj::fn_80068238(s32 index) {
 }
 
 // Note: seems to be called whenever a ghost is about to sucked into the poltergust
-void MoveObj::fn_80068268(s32 val, JGeometry::TVec3<f32>& vec) {
+void MoveObj::fn_80068268(s32 val, JGeometry::TVec3<f32>& rVec) {
     if ((_40 & 0x80000) != 0) {
         return;
     }
 
-    _100 = vec;
+    _100 = rVec;
 
     if (mModel != nullptr) {
         _40 |= 0x80000;

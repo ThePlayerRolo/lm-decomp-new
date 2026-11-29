@@ -1,7 +1,7 @@
 #include "Unsorted/SimpleDraw.hpp"
 #include "System/Camera.hpp"
 #include "System/8000A0D0.hpp"
-
+#include <types.h>
 
 void fn_8005A550();  // some function related to initing gx settings
 void fn_800952D8(Mtx mtx, Quaternion* rQuat);

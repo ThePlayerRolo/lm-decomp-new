@@ -7,21 +7,21 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[3] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnSimple2::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnSimple2::state_0_Init,
         (EnemyStrategyStateFn)&AEnSimple2::state_0_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnSimple2::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnSimple2::state_2_Init,
         (EnemyStrategyStateFn)&AEnSimple2::state_2_Behavior
     },
 
-    
+
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnSimple2::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnSimple2::state_3_Init,
         (EnemyStrategyStateFn)&AEnSimple2::state_3_Behavior
     },
 };
@@ -34,7 +34,7 @@ AEnSimple2::AEnSimple2() {
 }
 
 AEnSimple2::~AEnSimple2() {
-    
+
 }
 
 void AEnSimple2::doBehavior() {
@@ -83,11 +83,11 @@ bool AEnSimple2::state_3_Behavior() {
 }
 
 
-bool AEnSimple2::onSprayedWithWater(Koga::CharacterEvent* msg) {
+bool AEnSimple2::onSprayedWithWater(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool AEnSimple2::onSprayedWithFire(Koga::CharacterEvent* msg) {
+bool AEnSimple2::onSprayedWithFire(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
