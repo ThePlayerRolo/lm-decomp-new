@@ -397,5 +397,5 @@ void ScreenTransition::draw(GXTexObj* pScreenTexture) {
         break;
     }
 
-    lbl_803A3820.fn_80008654();
+    gCamera.fn_80008654();
 }

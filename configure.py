@@ -311,7 +311,8 @@ cflags_jaudio = [
 cflags_game = [
     *cflags_base,
     "-RTTI on",
-    "-lang c++"
+    "-lang c++",
+    "-fp_contract off",
 ]
 
 # TODO: Does JSystem use common bss?
@@ -840,7 +841,7 @@ config.libs = [
         Object(NonMatching, "System/8000A0D0.cpp", extra_cflags=["-fp_contract off"]),
         Object(NonMatching, "System/GameRender.cpp"),
         Object(NonMatching, "System/ButtonCombo.cpp"),
-        Object(NonMatching, "System/ClearDepth.cpp"),
+        Object(Matching, "System/ClearDepth.cpp"),
 
         # System/Scenes
         Object(NonMatching, "System/Scenes/SceneManager.cpp"),
@@ -857,9 +858,9 @@ config.libs = [
         Object(NonMatching, "System/Scenes/EndingScene.cpp"),
         Object(NonMatching, "System/Scenes/MovieScene.cpp"),
         Object(NonMatching, "System/Scenes/ScreenTransition.cpp"),
-
-        # Unsorted
         Object(NonMatching, "System/Scenes/J2DTexture_k.cpp"),
+        Object(Matching, "System/GameArchives.cpp"),
+        # Unsorted
         Object(NonMatching, "Unsorted/InGameFlagsUtil.cpp"),
         Object(NonMatching, "Unsorted/MoveObj.cpp"),
         Object(NonMatching, "Unsorted/Character.cpp"),

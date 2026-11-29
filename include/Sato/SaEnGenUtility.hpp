@@ -34,6 +34,7 @@ public:
     void set_0C(bool value) { _0c = value; }
 
     /* probably a setter */ void fn_80143810(void* param1, void* param2);
+    void fn_8014308C(EnZako*, bool);
 }; 
 
 

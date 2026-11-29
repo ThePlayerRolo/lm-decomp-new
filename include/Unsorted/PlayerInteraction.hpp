@@ -5,6 +5,7 @@
 
 enum PlayerInteractionType {
     /* 0x03 */ INTERACTION_ATTACK = 0x3,
+    /* 0x15 */ INTERACTION_UNK15 = 0x15, // Item related
     /* 0x21 */ INTERACTION_KEY_GET = 0x21,
 };
 

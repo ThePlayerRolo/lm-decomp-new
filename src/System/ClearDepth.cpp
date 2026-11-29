@@ -69,5 +69,5 @@ void clearDepthRect(u16 x, u16 y, u16 width, u16 height) {
     GXSetZTexture(GX_ZT_DISABLE, GX_TF_Z24X8, 0);
     GXSetColorUpdate(GX_TRUE);
     GXSetAlphaUpdate(GX_TRUE);
-    lbl_803A3820.fn_80008654();
+    gCamera.fn_80008654();
 }

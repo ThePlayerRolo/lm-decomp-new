@@ -11,7 +11,6 @@ class J2DPicture;
 class DiscFileInfo;
 
 // externs
-extern void fn_80066FAC(JKRMemArchive*);
 extern void fn_80188594(void*, u32, u32);
 extern void fn_8004D4C8();
 extern void fn_80188714(void*);

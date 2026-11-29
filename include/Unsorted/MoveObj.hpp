@@ -25,7 +25,10 @@ public:
 
     inline s32 get_38() const { return _38; }
     inline s32 get_3C() const { return _3C; }
-    inline const JGeometry::TVec3f & getPosition() { return mPosition; }
+    inline u32 get_B4() const { return _B4; }
+    inline const JGeometry::TVec3f& getPosition() { return mPosition; }
+    inline const JGeometry::TVec3f& getVelocity() { return mVelocity; }
+    inline u8 getAlpha1() { return mAlpha1; }
     inline void set_8A(u16 angle) { _8A = angle; }
 
     inline void setInvisible() {

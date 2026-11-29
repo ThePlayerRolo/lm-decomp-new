@@ -46,7 +46,7 @@ template <> class TVec3<f32> : public Vec {
 public:
 	TVec3() { }
 
-	TVec3(const Vec& b) { set(b.x, b.y, b.z); }
+	TVec3(const Vec& other) { *(Vec*)this = *(Vec*)&other; }
 
 	template <class T> TVec3(T x_, T y_, T z_) { set(x_, y_, z_); }
 
@@ -191,16 +191,9 @@ public:
 		return x * other.x + y * other.y + z * other.z;
 	}
 
-	// Incorrect!!!
 	void cross(const TVec3& a, const TVec3& b)
 	{
-		f32 _x = a.y * b.z - a.z * b.y;
-		f32 _y = a.z * b.x - a.x * b.z;
-		f32 _z = a.x * b.y - a.y * b.x;
-
-		x = _x;
-		y = _y;
-		z = _z;
+		PSVECCrossProduct(&a, &b, this);
 	}
 
 	// Incorrect!!!

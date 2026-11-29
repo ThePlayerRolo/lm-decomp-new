@@ -4,6 +4,7 @@
 #include "Koga/EnTypesManager.hpp"
 #include "Koga/Params.hpp"
 #include "Unsorted/PlayerInteraction.hpp"
+#include "System/GameArchives.hpp"
 
 struct UnkStruct1 {
     s32 _0;
@@ -12,12 +13,10 @@ struct UnkStruct1 {
     s32 _c;
 };
 
-JKRMemArchive* fn_80066FB4();
-
 static const s32 rodata[] = { 6, 7, 5, 0}; // Maybe the 0 is not in this table and it's a alignment
 
-EnAttackBaseParams* EnAttackBase::vt_70()  { 
-    return &mParams; 
+EnAttackBaseParams* EnAttackBase::vt_70()  {
+    return &mParams;
 }
 
 void EnAttackBase::EnAttackBase_fn_800DDD5C(void*) {
@@ -25,7 +24,7 @@ void EnAttackBase::EnAttackBase_fn_800DDD5C(void*) {
 
 
 bool EnAttackBase::EnAttackBase_fn_800DDDD8(const char* filePath) {
-    return vt_70()->mParams.load(filePath, fn_80066FB4());
+    return vt_70()->mParams.load(filePath, getGameArc());
 }
 
 void EnAttackBase::sendAttack() {
@@ -47,10 +46,10 @@ bool EnAttackBase::EnAttackBase_fn_800DDED4() {
     s32 disappearFrame = Koga::EnTypesManager::getEnemyDisappearFrame(getZako()->getCharacter()->get_3C());
     if (disappearFrame == 0)
         return false;
-    
+
     if (disappearFrame <= ++_1C) { // && fn_800BA380() < 0.01f){ 1% random
         setNextState(0x102);
-        return true;    
+        return true;
     }
 
     return false;

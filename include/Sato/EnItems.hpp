@@ -1,6 +1,8 @@
 #ifndef EN_ITEMS_HPP
 #define EN_ITEMS_HPP
 
+#include "JSystem/JUtility/JUTColor.hpp"
+#include "Koga/800E634C.hpp"
 #include "Koga/CharacterEventObserver.hpp"
 #include "Koga/ToolData.hpp"
 #include "Sato/EnemyStrategy.hpp"
@@ -71,6 +73,8 @@ public:
     // From this class
     virtual void onThrowUp();
 
+    inline void playThrowUpSound(s32 soundID);
+
     /* 0x0A0 */ EnThrowUp mThrowUp;
     /* 0x144 */ s32 mThrowCount;
 };
@@ -83,15 +87,19 @@ public:
     virtual void vt_08();
 
     // From this class
-    virtual void EnFiniteItem_fn_800D1300();
-    virtual void EnFiniteItem_fn_800D12E8();
+    virtual void onBlink();
+    virtual void onNoBlink();
     virtual bool EnFiniteItem_fn_800D1318();
 
-    virtual ~EnFiniteItem();
+    void fn_800D116C(EnZako*, bool);
+    void fn_800D11AC(EnZako*);
+    void loadFiniteItemParams(const char* pParamFilename);
+    void updateBlink();
+    bool fn_800D13D4();
 
-    /* 0x1AC */ s32 _1AC;
-    /* 0x1B0 */ s32 _1B0;
-    /* 0x1B4 */ TParams mParams;
+    /* 0x1AC */ s32 mCurrentLife;
+    /* 0x1B0 */ s32 mBlinkTimer;
+    /* 0x1B4 */ TParams mFiniteParams;
     /* 0x1C0 */ TParamT<s32> mIgnoreTime;
     /* 0x1D4 */ TParamT<s32> mLife;
     /* 0x1E8 */ TParamT<s32> mBlinkFeq;
@@ -185,6 +193,23 @@ public:
     virtual bool EnFiniteItem_fn_800D1318();
 };
 
+class EnNegativeItemParams {
+public:
+    EnNegativeItemParams() :
+        mParams("/param/th/EnNegativeItem.prm"),
+        PARAM_INIT(mScaleRatio, 0.3f),
+        PARAM_INIT(mScaleFrame, 300),
+        PARAM_INIT(mTailColor, JUtility::TColor(255, 0, 200, 255)),
+        PARAM_INIT(mTailLife, 30)
+    { }
+public:
+    /* 0x00 */ TParams mParams;
+    /* 0x0C */ TParamT<f32> mScaleRatio;
+    /* 0x20 */ TParamT<s32> mScaleFrame;
+    /* 0x34 */ TParamT<JUtility::TColor> mTailColor;
+    /* 0x48 */ TParamT<s32> mTailLife;
+};
+
 class EnNegativeItem : public EnFiniteItem {
 public:
     EnNegativeItem() {};
@@ -198,11 +223,18 @@ public:
 
     // From EnFiniteItem -> EnItemThrowUp
     virtual void onThrowUp();
+public:
+    static EnNegativeItemParams sParams;
+public:
 };
 
 class EnMarioItem : public EnFiniteItem {
 public:
-    EnMarioItem() {};
+    EnMarioItem() :
+        mItemParams("/param/th/EnItem.prm"),
+        PARAM_INIT_2(mItemParams, mFlagOnId, 0)
+    { };
+
     virtual ~EnMarioItem() {};
 
     // From EnFiniteItem -> EnItemThrowUp -> EnItem
@@ -216,6 +248,10 @@ public:
 
     // From EnJewel -> EnFiniteItem
     virtual bool EnFiniteItem_fn_800D1318();
+
+    /* 0x210 */ u32 _210;
+    /* 0x214 */ TParams mItemParams;
+    /* 0x220 */ TParamT<u8> mFlagOnId;
 };
 
 class EnKeyParams {
@@ -224,11 +260,14 @@ public:
         mParams("/param/th/EnKey.prm"),
         PARAM_INIT(sIgnoreColFrame, 10.0f)
     { }
+
+    f32 getIgnoreColFrame() const {
+        return sIgnoreColFrame.get();
+    }
 public:
     /* 0x0 */ TParams mParams;
     /* 0xC */ TParamT<f32> sIgnoreColFrame;
 };
-
 
 class EnKey : public EnFiniteItem {
 public:

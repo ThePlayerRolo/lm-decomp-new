@@ -10,7 +10,7 @@ struct Yay0Header {
     /* 0x0C */ u32 mDataOffset;
 };
     
-s32 getYay0ArcSize(const u8*);
-void decompressYay0(const u8*, u8*);
+s32 getYay0ArcSize(const u8* pSrc);
+void decompressYay0(const u8* pSrc, u8* pDst);
 
 #endif
