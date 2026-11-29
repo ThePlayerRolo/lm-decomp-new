@@ -6,7 +6,7 @@
 #include <dolphin/gx/GXTev.h>
 
 #include "System/ClearDepth.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/DisplayUtil.hpp"
 
 

@@ -1,10 +1,10 @@
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/MathUtils.hpp"
 #include <JSystem/J3D/J3DGraphBase/J3DSys.hpp>
 #include <JSystem/J3D/J3DGraphBase/J3DTransform.hpp>
 
-void fn_801886D8(Camera, Mtx);
+void fn_801886D8(const Camera&, Mtx);
 
 Camera gCamera(gZeroVec);
 

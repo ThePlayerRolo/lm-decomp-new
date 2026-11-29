@@ -4,7 +4,7 @@
 #include <dolphin/gx.h>
 
 #include "System/Scenes/ScreenTransition.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/DisplayUtil.hpp"
 
 dummy_float_data();

@@ -12,7 +12,7 @@
 #include "System/Memory.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/ResetGX.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/80009584.hpp"
 
 namespace MainGameScene {

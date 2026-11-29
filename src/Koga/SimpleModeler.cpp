@@ -1,5 +1,5 @@
 #include "Koga/SimpleModeler.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "Unsorted/SimpleDraw.hpp"
 
 dummy_float_data()

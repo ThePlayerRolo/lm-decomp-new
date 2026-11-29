@@ -9,7 +9,7 @@
 #include "System/ResetGX.hpp"
 #include "System/MathUtils.hpp"
 #include "System/DisplayUtil.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 
 
 GXColor sReset = {0, 0, 0, 0};

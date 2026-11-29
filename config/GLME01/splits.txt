@@ -64,7 +64,7 @@ System/ScreenTransitionCtrl.cpp:
 	.sbss       start:0x804D8070 end:0x804D8078
 	.sdata2     start:0x804D98A0 end:0x804D98A8
 
-System/80008418.cpp:
+System/Camera.cpp:
 	.text       start:0x80008418 end:0x80009540
 	.ctors      start:0x8020BAC8 end:0x8020BACC
 	.bss        start:0x803A3820 end:0x803A3A80

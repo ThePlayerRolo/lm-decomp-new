@@ -16,7 +16,7 @@
 #include "System/Yay0.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/ResetGX.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/8000A0D0.hpp"
 #include "System/GameArchives.hpp"
 

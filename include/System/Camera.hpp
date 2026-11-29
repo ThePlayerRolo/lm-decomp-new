@@ -1,19 +1,13 @@
-#ifndef _80008418_HPP
-#define _80008418_HPP
+#ifndef CAMERA_HPP
+#define CAMERA_HPP
 
 #include "JSystem/JGeometry/JGVec3.hpp"
 #include <dolphin/mtx.h>
 #include <types.h>
 
-// Should validate this class, as well as return types/args of functions.
 class Camera {
 public:
     Camera(JGeometry::TVec3f);
-
-	Camera& operator=(const Camera& other)
-	{
-		return *this;
-	}
 
     void fn_8000853C();
     void fn_8000858C();
@@ -21,10 +15,10 @@ public:
     void fn_80008654();
     void fn_800087D0();
 
-    void fn_80008928(f32, f32, f32, f32); //Could be a static since gCamera is passed at the end rather than r3
-    void fn_800089DC(); //Could also be static
+    void fn_80008928(f32, f32, f32, f32);
+    void fn_800089DC();
     void fn_80008AA8();
-    void fn_80008D58(f64, f64, f64, f64, f64, f64); //Could also be static
+    void fn_80008D58(f64, f64, f64, f64, f64, f64);
     void fn_80009148();
     bool fn_800093EC();
     static void fn_80009490();
@@ -49,14 +43,11 @@ public:
     /* 0x14C */ Mtx44 _14C;
     /* 0x18C */ Mtx _18C; // View / Camera possibly?
     /* 0x1BC */ Mtx _1BC;
-    /* 0x1EC */ u32 mViewportX; // TODO: Is this a struct? (Isn't JUTRect due to JUTRect::set not being called)
+    /* 0x1EC */ u32 mViewportX;
     /* 0x1F0 */ u32 mViewportY;
     /* 0x1F4 */ u32 mViewportWidth;
     /* 0x1F8 */ u32 mViewportHeight;
     /* 0x1FC */ u8 pad3[0x260 - 0x1FC];
-
-private:
-    void fn_80008418(void*); // Unknown second arg, src only defined.
 };
 
 extern Camera gCamera;

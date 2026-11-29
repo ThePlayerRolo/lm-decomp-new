@@ -1,7 +1,7 @@
 #include <dolphin/gx/GXCull.h>
 
 #include "System/GameRender.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/Memory.hpp"
 

@@ -834,7 +834,7 @@ config.libs = [
         Object(Matching, "System/DataOnly.cpp"),
         Object(NonMatching, "System/DisplayUtil.cpp"),
         Object(NonMatching, "System/ScreenTransitionCtrl.cpp"),
-        Object(NonMatching, "System/80008418.cpp"),
+        Object(NonMatching, "System/Camera.cpp"),
         Object(NonMatching, "System/80009584.cpp", extra_cflags=["-fp_contract off"]),
         Object(NonMatching, "System/MathUtils.cpp", extra_cflags=["-fp_contract off"]),
         Object(NonMatching, "System/ResetGX.cpp"),
@@ -859,7 +859,7 @@ config.libs = [
         Object(NonMatching, "System/Scenes/MovieScene.cpp"),
         Object(NonMatching, "System/Scenes/ScreenTransition.cpp"),
         Object(NonMatching, "System/Scenes/J2DTexture_k.cpp"),
-        Object(Matching, "System/GameArchives.cpp"),
+        Object(NonMatching, "System/GameArchives.cpp"),
         # Unsorted
         Object(NonMatching, "Unsorted/InGameFlagsUtil.cpp"),
         Object(NonMatching, "Unsorted/MoveObj.cpp"),

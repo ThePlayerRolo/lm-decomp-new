@@ -7,7 +7,7 @@
 #include "System/Memory.hpp"
 #include "System/DataOnly.hpp"
 #include "System/ResetGX.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 
 #include "System/Scenes/MainGameSceneUtil1.hpp"
 #include "System/Scenes/MainGameSceneUtil2.hpp"
