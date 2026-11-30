@@ -10,9 +10,9 @@ public:
     /* 0x1C */ virtual void doBehavior() { setNextState(256); }
 };
 
-class CondAppearAlpha : public EnemyStrategy {
+class EnAppearAlpha : public EnemyStrategy {
 public:
-    CondAppearAlpha() { }
+    EnAppearAlpha() { }
 
     /* 0x1C */ virtual void doBehavior();
     /* 0x20 */ virtual void doBehaviorInit();

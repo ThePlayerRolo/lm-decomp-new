@@ -52,7 +52,7 @@ public:
 
     /* 0x18 */ CondAlwaysTrue mAlwaysTrueCond;
     /* 0x2C */ EnCondStrategies mCondStrategies;
-    /* 0x74 */ CondAppearAlpha mAppearAlphaCond;
+    /* 0x74 */ EnAppearAlpha mAppearAlphaCond;
     /* 0x88 */ EnemyStrategy* mCondStrategy;
     /* 0x8C */ EnemyStrategy* mAppearStrategy;
     /* 0x90 */ bool _90;
