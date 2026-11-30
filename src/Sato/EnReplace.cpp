@@ -81,7 +81,7 @@ bool EnReplace::state_0000_Behavior() {
     }
 
     if (fn_800E6ED0(zako) == 0) {
-        zako->fn_800C0F08(Koga::CharacterEvent(message));
+        zako->fn_800C0F08(message);
     }
 
     setNextState(1);

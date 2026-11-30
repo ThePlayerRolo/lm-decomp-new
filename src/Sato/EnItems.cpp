@@ -394,7 +394,7 @@ void EnMarioItem::EnItem_fn_800D00AC() {
     fn_800D11AC(getZako());
 
     if (((_210 >> 16) & 0xFF) != ((getZako()->getCharacter()->get_B4() >> 16) & 0xFF)) {
-        getZako()->fn_800C0F08(Koga::CharacterEvent(lbl_804D33E4));
+        getZako()->fn_800C0F08(lbl_804D33E4);
     }
 }
 
