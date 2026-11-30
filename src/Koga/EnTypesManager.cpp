@@ -25,7 +25,7 @@ inline s32 forLine(u32 val) {
 }
 
 
-// https://decomp.me/scratch/9D3oS
+// https://decomp.me/scratch/FbmPi
 EnemyParam::EnemyParam() :
     TParams("/param/Enemy.prm"),
     PARAM_INIT(mLife, 0),
