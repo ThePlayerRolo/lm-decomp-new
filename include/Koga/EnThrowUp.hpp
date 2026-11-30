@@ -10,12 +10,12 @@ class EnThrowUpParams : public TParams {
 public:
     EnThrowUpParams() :
         TParams(""),
-        PARAM_INIT_THIS(sGravity, 3.0f),
-        PARAM_INIT_THIS(sResistance, 0.0009f),
-        PARAM_INIT_THIS(sFriction, 0.6f),
-        PARAM_INIT_THIS(sReflect, 0.6f),
-        PARAM_INIT_THIS(sEpsilon, 1.0f),
-        PARAM_INIT_THIS(sAccelResistance, 0.5f)
+        PARAM_INIT(sGravity, 3.0f),
+        PARAM_INIT(sResistance, 0.0009f),
+        PARAM_INIT(sFriction, 0.6f),
+        PARAM_INIT(sReflect, 0.6f),
+        PARAM_INIT(sEpsilon, 1.0f),
+        PARAM_INIT(sAccelResistance, 0.5f)
     {}
 
     /* 0x0C */ TParamT<f32> sGravity;

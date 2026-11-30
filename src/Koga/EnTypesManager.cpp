@@ -26,41 +26,41 @@ inline s32 forLine(u32 val) {
 
 
 // https://decomp.me/scratch/9D3oS
-EnemyParam::EnemyParam() : 
+EnemyParam::EnemyParam() :
     TParams("/param/Enemy.prm"),
-    PARAM_INIT_THIS(mLife, 0),
-    PARAM_INIT_THIS(mHitDamage, 0),
-    PARAM_INIT_THIS(mSpeed, 0),
-    PARAM_INIT_THIS(mSpeedUnseen, 0),
-    PARAM_INIT_THIS(mSpeedFight, 0),
-    PARAM_INIT_THIS(mEyesight, 0),
-    PARAM_INIT_THIS(mLightBindFrame, 10),
-    PARAM_INIT_THIS(mMinLightBindRange, 0),
-    PARAM_INIT_THIS(mMaxLightBindRange, 0),
-    PARAM_INIT_THIS(mNumAtkKarakai, 0),
-    PARAM_INIT_THIS(mNumAtkOrooro, 0),
-    PARAM_INIT_THIS(mHikiPower, 0),
-    PARAM_INIT_THIS(mEffectiveDeg, 0),
-    PARAM_INIT_THIS(mTsuriHeight, 0),
-    PARAM_INIT_THIS(mDisappearFrame, 0),
-    PARAM_INIT_THIS(mAttackPattern1, 4),
-    PARAM_INIT_THIS(mActAfterAttackSu, 1),
-    PARAM_INIT_THIS(mActAfterAttackFa, 1),
-    PARAM_INIT_THIS(mTsuriType, 0),
-    PARAM_INIT_THIS(mElement, 0),
-    PARAM_INIT_THIS(mCheckBox, 0),
-    PARAM_INIT_THIS(mNormalItemTblId, 0),
-    PARAM_INIT_THIS(mTsuriItemTblId, 0),
-    PARAM_INIT_THIS(mPointerRange, 0),
-    PARAM_INIT_THIS(mBrightColor, JUtility::TColor(255, 255, 255, 255)),
-    PARAM_INIT_THIS(mAmbColor, JUtility::TColor(64, 64, 64, 255)) {
+    PARAM_INIT(mLife, 0),
+    PARAM_INIT(mHitDamage, 0),
+    PARAM_INIT(mSpeed, 0),
+    PARAM_INIT(mSpeedUnseen, 0),
+    PARAM_INIT(mSpeedFight, 0),
+    PARAM_INIT(mEyesight, 0),
+    PARAM_INIT(mLightBindFrame, 10),
+    PARAM_INIT(mMinLightBindRange, 0),
+    PARAM_INIT(mMaxLightBindRange, 0),
+    PARAM_INIT(mNumAtkKarakai, 0),
+    PARAM_INIT(mNumAtkOrooro, 0),
+    PARAM_INIT(mHikiPower, 0),
+    PARAM_INIT(mEffectiveDeg, 0),
+    PARAM_INIT(mTsuriHeight, 0),
+    PARAM_INIT(mDisappearFrame, 0),
+    PARAM_INIT(mAttackPattern1, 4),
+    PARAM_INIT(mActAfterAttackSu, 1),
+    PARAM_INIT(mActAfterAttackFa, 1),
+    PARAM_INIT(mTsuriType, 0),
+    PARAM_INIT(mElement, 0),
+    PARAM_INIT(mCheckBox, 0),
+    PARAM_INIT(mNormalItemTblId, 0),
+    PARAM_INIT(mTsuriItemTblId, 0),
+    PARAM_INIT(mPointerRange, 0),
+    PARAM_INIT(mBrightColor, JUtility::TColor(255, 255, 255, 255)),
+    PARAM_INIT(mAmbColor, JUtility::TColor(64, 64, 64, 255)) {
         // TODO: Get the TColor constructors to not inline properly
     }
 
 namespace Koga {
     EnTypesManager::EnTypesManager() {
         mEnParams = nullptr;
-        mEnParams = new EnemyParam[0x17D];
+        mEnParams = new EnemyParam[ACTOR_COUNT];
     }
 
     EnTypesManager::~EnTypesManager() {
@@ -82,7 +82,7 @@ namespace Koga {
 
     s32 EnTypesManager::fn_800DABA4(ToolDataRef* param_1) {
         const char* name;
-        
+
         if (param_1->isValid() && param_1->getToolData()->getValue(param_1->mEntryIndex, "name", &name)) {
             return EnTypesManager::fn_800DAB18(name);
         }
@@ -93,7 +93,7 @@ namespace Koga {
     s32 EnTypesManager::fn_800DAB18(const char* pName) {
         u32 nameHash = hashStringSeperate(pName);
 
-        for (u32 i = 0; i < 381; i++) {
+        for (u32 i = 0; i < ACTOR_COUNT; i++) {
             if (nameHash == hashStringSeperate(ActorData::getActorName(i))) {
                 if (strcmp(pName, ActorData::getActorName(i)) == 0) {
                     return i;
@@ -155,23 +155,23 @@ namespace Koga {
     f32 EnTypesManager::getEnemyPointerRange(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mPointerRange.get();
     }
-    
+
     s32 EnTypesManager::getEnemyNumAtKarakai(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mNumAtkKarakai.get();
     }
-    
+
     s32 EnTypesManager::getEnemyNumAtOrooro(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mNumAtkOrooro.get();
     }
-    
+
     f32 EnTypesManager::getEnemyHikiPower(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mHikiPower.get();
     }
-    
+
     f32 EnTypesManager::getEnemyEffectiveDeg(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mEffectiveDeg.get();
     }
-    
+
     f32 EnTypesManager::getEnemyTsuriHeight(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mTsuriHeight.get();
     }
@@ -187,11 +187,11 @@ namespace Koga {
     s32 EnTypesManager::getEnemyNormalItemTblId(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mNormalItemTblId.get();
     }
-    
+
     s32 EnTypesManager::getEnemyTsuriItemTblId(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mTsuriItemTblId.get();
     }
-    
+
     s32 EnTypesManager::getEnemyDisappearFrame(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mDisappearFrame.get();
     }
@@ -200,7 +200,7 @@ namespace Koga {
     u32 EnTypesManager::getEnemyBrightColor(int enemyIdx) {
         return JUtility::TColor(getManager()->mEnParams[enemyIdx].mBrightColor.get());
     }
-    
+
     // https://decomp.me/scratch/b6HLd
     u32 EnTypesManager::getEnemyAmbColor(int enemyIdx) {
         return JUtility::TColor(getManager()->mEnParams[enemyIdx].mAmbColor.get());
@@ -209,15 +209,15 @@ namespace Koga {
     s32 EnTypesManager::getEnemyAttackPattern1(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mAttackPattern1.get();
     }
-    
+
     s32 EnTypesManager::getEnemyTsuriType(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mTsuriType.get();
     }
-    
+
     s32 EnTypesManager::getEnemyElement(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mElement.get();
     }
-    
+
     bool EnTypesManager::getEnemyCheckBox(int enemyIdx) {
         return getManager()->mEnParams[enemyIdx].mCheckBox.get() & 1;
     }

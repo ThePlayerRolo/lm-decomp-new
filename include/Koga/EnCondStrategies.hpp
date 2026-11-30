@@ -10,14 +10,6 @@ public:
     /* 0x1C */ virtual void doBehavior() { setNextState(256); }
 };
 
-class EnAppearAlpha : public EnemyStrategy {
-public:
-    EnAppearAlpha() { }
-
-    /* 0x1C */ virtual void doBehavior();
-    /* 0x20 */ virtual void doBehaviorInit();
-};
-
 class EnCondStrategies {
 public:
     EnCondStrategies() : mCurStrategy(nullptr) {

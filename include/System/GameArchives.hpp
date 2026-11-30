@@ -24,8 +24,8 @@ public:
         return mBuffer;
     }
 
-    void fn_80066DB8();
-    JKRMemArchive* fn_80066E24();
+    void startLoad();
+    JKRMemArchive* finishLoad();
     JKRMemArchive* fn_80066ED0();
 public:
     /* 0x00 */ u32 mAddress;

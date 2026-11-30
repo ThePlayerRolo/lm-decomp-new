@@ -1,9 +1,11 @@
+#include <dolphin/os.h>
+#include <JSystem/JKernel/JKRMemArchive.hpp>
+
 #include "System/GameArchives.hpp"
 #include "System/Memory.hpp"
 #include "System/UnknownSystemCalls.hpp"
 #include "System/Yay0.hpp"
-#include "dolphin/os.h"
-#include <JSystem/JKernel/JKRMemArchive.hpp>
+
 
 static JKRMemArchive* sGameArc;
 
@@ -15,13 +17,13 @@ AramData sResListAramData;
 
 #define GET_804D86BC_BUFFER_POS(size) (((s32)lbl_804D86BC + 0xE1000) - size) & 0xFFFFFFE0
 
-void AramData::fn_80066DB8() {
+void AramData::startLoad() {
     u32 size = getSize();
     mBuffer = reinterpret_cast<u8*>(allocMem(size, -32));
     mCommand = JKRAram::aramToMainRam_Async(getAddress(), getBuffer(), size, EXPAND_SWITCH_DEFAULT, 0, nullptr, nullptr, -1);
 }
 
-JKRMemArchive* AramData::fn_80066E24() {
+JKRMemArchive* AramData::finishLoad() {
     JKRAram::aramSync(mCommand, 0);
     u32 size = getYay0ArcSize(getBuffer());
     u8* decompressedBuffer = reinterpret_cast<u8*>(allocMem(size, 32));

@@ -1,5 +1,7 @@
+#include <stdio.h>
+#include <JSystem/JKernel/JKRMemArchive.hpp>
+
 #include "Sato/EnItems.hpp"
-#include "JSystem/JKernel/JKRMemArchive.hpp"
 #include "Koga/800E634C.hpp"
 #include "Koga/CharacterEventObserver.hpp"
 #include "Koga/EnTypesManager.hpp"
@@ -10,7 +12,6 @@
 #include "System/MathUtils.hpp"
 #include "Koga/MathUtil.hpp"
 #include "System/GameArchives.hpp"
-#include <stdio.h>
 
 dummy_float_data()
 enemies_float_data()
@@ -51,7 +52,7 @@ EnKeyParams EnKey::sParams;
 EnNegativeItemParams EnNegativeItem::sParams;
 
 // https://decomp.me/scratch/uHUIV
-EnItem::EnItem() : mAlwaysTrueCond(), mCondStrategies(), mAppearAlphaCond(), _90(false), _91(0), mFlags(1), _98(nullptr, 0) {}
+EnItem::EnItem() : mAlwaysTrueCond(), mCondStrategies(), mAppearAlphaCond(), _90(false), _91(0), mFlags(ITEM_FLAG_1), _98(nullptr, -1) {}
 
 EnItem::~EnItem() {}
 
@@ -72,7 +73,7 @@ void EnItem::doBehaviorInit() {
 }
 
 bool EnItem::onCaptureEnd(Koga::CharacterEvent* pMsg) {
-    if ((mFlags & 0x1) != 0) {
+    if (checkItemFlag(ITEM_FLAG_1)) {
         fn_80164F5C(70, getZako()->getCharacter()->getPosition(), CONVERT_VEC_REF(gZeroVec));
     }
 
@@ -83,11 +84,11 @@ bool EnItem::onCaptureEnd(Koga::CharacterEvent* pMsg) {
 bool EnItem::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     static const Koga::CharacterEvent::Message lbl_804D33C8 = Koga::CharacterEvent::MESSAGE_CAPTURE_END;
 
-    if ((mFlags & 0x10) == 0) { return false; }
+    if (!checkItemFlag(ITEM_FLAG_10)) { return false; }
 
-    mFlags &= ~0x1;
+    setItemFlagOff(ITEM_FLAG_1);
 
-    getZako()->fn_800C0F08(Koga::CharacterEvent(lbl_804D33C8));
+    getZako()->fn_800C0F08(lbl_804D33C8);
 
     return true;
 }
@@ -99,7 +100,7 @@ bool EnItem::state_0_Init() {
 
 // https://decomp.me/scratch/WS0iS
 bool EnItem::state_0_Behavior() {
-    if ((mFlags & 0x4) != 0) {
+    if (checkItemFlag(ITEM_FLAG_4)) {
         setNextState(3);
         return true;
     }
@@ -309,10 +310,10 @@ bool EnKey::onCaptureEnd(Koga::CharacterEvent* pMsg) {
 // https://decomp.me/scratch/izIKR
 void EnKey::initItemParams() {
     mThrowUp.loadParamsFromFile("/param/th/EnThrowupKey.prm");
-    mFlags |= 2;
+    setItemFlagOn(ITEM_FLAG_2);
 
     if (!getZako()->getToolDataRef().isValid()) {
-        mFlags |= 0x14;
+        setItemFlagOn(ITEM_FLAG_14);
     }
 
     const char* createName = "";
@@ -370,10 +371,11 @@ void EnMarioItem::initItemParams() {
     char paramFilename[128];
     snprintf(paramFilename, 128, "/param/th/EnItem_%s.prm", name);
     mItemParams.load(paramFilename, getGameArc());
-    mFlags |= 0x6;
+
+    setItemFlagOn(ITEM_FLAG_6);
 
     if (!getZako()->getToolDataRef().isValid()) {
-        mFlags |= 0x10;
+        setItemFlagOn(ITEM_FLAG_10);
     }
 }
 
@@ -402,7 +404,7 @@ void EnMarioItem::onThrowUp() {
 }
 
 void EnMarioItem::EnItem_fn_800D00B0() {
-    s32 flag = mFlagOnId.get();
+    s32 flag = mItemParams.mFlagOnId.get();
     if (flag) {
         setFlagOn(flag);
     }
@@ -415,8 +417,9 @@ bool EnMarioItem::EnFiniteItem_fn_800D1318() { return true; }
 ///////////////////////////////
 
 void EnNegativeItem::initItemParams() {
-    mFlags |= 0x4;
-    mFlags &= ~0x2;
+    setItemFlagOn(ITEM_FLAG_4);
+    setItemFlagOff(ITEM_FLAG_4);
+
     sParams.load(sParams.mPrmPath, getGameArc());
     mThrowUp.loadParamsFromFile("/param/th/EnThrowUpMkinoko.prm");
     loadFiniteItemParams("/param/th/EnFiniteKinoko.prm");
@@ -429,11 +432,7 @@ void EnNegativeItem::EnItem_fn_800D00B0() {}
 
 
 EnFiniteItem::EnFiniteItem() : mBlinkTimer(0),
-    mFiniteParams("/param/th/EnFiniteItem.prm"),
-    PARAM_INIT_EXT(mFiniteParams, mIgnoreTime, 90),
-    PARAM_INIT_EXT(mFiniteParams, mLife, 480),
-    PARAM_INIT_EXT(mFiniteParams, mBlinkFeq, 3),
-    PARAM_INIT_EXT(mFiniteParams, mBlinkLife, 50)
+    mFiniteParams()
 {
     set_0C(false);
 }
@@ -445,7 +444,7 @@ void EnFiniteItem::vt_08() {
 
 void EnFiniteItem::fn_800D116C(EnZako* pZako, bool param_3) {
     fn_8014308C(pZako, param_3);
-    mCurrentLife = mLife.get();
+    mCurrentLife = mFiniteParams.mLife.get();
     mBlinkTimer = 0;
 }
 
@@ -464,7 +463,7 @@ void EnFiniteItem::onBlink() {
 bool EnFiniteItem::EnFiniteItem_fn_800D1318() { return false; }
 
 void EnFiniteItem::updateBlink() {
-    if (++mBlinkTimer == mBlinkFeq.get()) {
+    if (++mBlinkTimer == mFiniteParams.mBlinkFeq.get()) {
         mBlinkTimer = 0;
         onBlink();
     } else {
@@ -478,7 +477,7 @@ bool EnFiniteItem::fn_800D13D4() {
     bool ret = false;
     bool done = false;
 
-    if (!fn_800E7054() && mIgnoreTime.get() < getTimer()) {
+    if (!fn_800E7054() && mFiniteParams.mIgnoreTime.get() < getTimer()) {
         done = true;
     }
 

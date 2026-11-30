@@ -5,6 +5,7 @@
 
 enum PlayerInteractionType {
     /* 0x03 */ INTERACTION_ATTACK = 0x3,
+    /* 0x06 */ INTERACTION_EVENT_PLAYER_STOP = 0x6,
     /* 0x15 */ INTERACTION_UNK15 = 0x15, // Item related
     /* 0x21 */ INTERACTION_KEY_GET = 0x21,
 };
@@ -83,6 +84,7 @@ public:
     /* 0x108 */ s32 _108;
 };
 
-s32 sendPlayerInteraction(s32 playerID, PlayerInteractionType type, PlayerInteractionInfo* pInteractionInfo);
+JGeometry::TVec3f* getInteractionTargetPos(JGeometry::TVec3f*, s32);
+s32 sendPlayerInteraction(s32, PlayerInteractionType, PlayerInteractionInfo*);
 
 #endif

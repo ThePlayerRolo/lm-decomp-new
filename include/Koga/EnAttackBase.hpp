@@ -13,8 +13,8 @@ class EnAttackBaseParams : public TParams {
 public:
     EnAttackBaseParams() :
         TParams("/param/th/EnAttackBase.prm"),
-        PARAM_INIT_THIS(mDamage, 0),
-        PARAM_INIT_THIS(mAttackType, 0)
+        PARAM_INIT(mDamage, 0),
+        PARAM_INIT(mAttackType, 0)
     {
     }
 

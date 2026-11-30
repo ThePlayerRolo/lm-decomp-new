@@ -5,6 +5,7 @@
 #include <JSystem/JORReflexible.hpp>
 
 #include "MR/Array.hpp"
+#include "Unsorted/ActorData.hpp"
 
 // TODO Maybe this TU is bigger, unsure
 
@@ -39,8 +40,6 @@ struct unkCharactColStruct2 {
     /* 0x28 */ unkCharactColStruct4 _28;
 };
 
-#define MAX_CHARACTER_COL 381
-
 struct unkCharactColStruct5 {
     /* 0x00 */ s32 _0;
     /* 0x04 */ unkCharactColStruct1* _4;
@@ -49,7 +48,7 @@ struct unkCharactColStruct5 {
     /* 0x10 */ unkCharactColStruct4* _10;
 
     // TODO These definitely don't belong here, but for now can stay.
-    static unkCharactColStruct5* lbl_8038E118[MAX_CHARACTER_COL+1];
+    static unkCharactColStruct5* lbl_8038E118[ACTOR_COUNT+1];
     static unkCharactColStruct5* lbl_8038DD00[]; // Indexed by Group IDs from ActorData
 };
 
@@ -75,8 +74,8 @@ public:
     CharacterColManager();
     /* 0x08 */ virtual ~CharacterColManager();
     inline CharacterColElement* begin() { return &_4[0]; }
-    inline CharacterColElement* last() { return &_4[MAX_CHARACTER_COL - 1]; }
-    inline CharacterColElement* end() { return &_4[MAX_CHARACTER_COL]; }
+    inline CharacterColElement* last() { return &_4[ACTOR_COUNT - 1]; }
+    inline CharacterColElement* end() { return &_4[ACTOR_COUNT]; }
 
 public:
     /* 0x04 */ CharacterColElement* _4;

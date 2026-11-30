@@ -5,6 +5,8 @@
 #include <JSystem/JUtility/JUTColor.hpp>
 
 
+#define ACTOR_COUNT 381
+
 class ActorData {
     public:
         /* 0x0 */ u32 mGroupID;

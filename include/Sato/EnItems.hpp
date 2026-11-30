@@ -1,16 +1,27 @@
 #ifndef EN_ITEMS_HPP
 #define EN_ITEMS_HPP
 
+#include <JSystem/JUtility/JUTColor.hpp>
+
 #include "Koga/CharacterEventObserver.hpp"
 #include "Koga/ToolData.hpp"
 #include "Sato/EnemyStrategy.hpp"
 #include "Sato/SaEnGenUtility.hpp"
 #include "Koga/EnCondStrategies.hpp"
+#include "Koga/EnAppear.hpp"
 #include "Koga/EnThrowUp.hpp"
-#include <JSystem/JUtility/JUTColor.hpp>
 
 class EnItem : public EnemyStrategy, public Koga::CharacterEventObserver {
 public:
+    enum Flags {
+        ITEM_FLAG_1 = 0x1,
+        ITEM_FLAG_2 = 0x2,
+        ITEM_FLAG_4 = 0x4,
+        ITEM_FLAG_6 = 0x6,
+        ITEM_FLAG_10 = 0x10,
+        ITEM_FLAG_14 = 0x14,
+    };
+
     EnItem();
     virtual ~EnItem();
 
@@ -50,6 +61,11 @@ public:
     void fn_800D00BC();
     void fn_800D01EC();
 
+    bool checkItemFlag(u32 flag) { return !!(mFlags & flag); }
+    void setItemFlagOn(u32 flag) { mFlags |= flag; }
+    void setItemFlagOff(u32 flag) { mFlags &=~flag; }
+
+public:
     /* 0x18 */ CondAlwaysTrue mAlwaysTrueCond;
     /* 0x2C */ EnCondStrategies mCondStrategies;
     /* 0x74 */ EnAppearAlpha mAppearAlphaCond;
@@ -57,7 +73,7 @@ public:
     /* 0x8C */ EnemyStrategy* mAppearStrategy;
     /* 0x90 */ bool _90;
     /* 0x91 */ u8 _91;
-    /* 0x94 */ s32 mFlags;
+    /* 0x94 */ u32 mFlags;
     /* 0x98 */ ToolDataRef _98;
 };
 
@@ -76,6 +92,22 @@ public:
 
     /* 0x0A0 */ EnThrowUp mThrowUp;
     /* 0x144 */ s32 mThrowCount;
+};
+
+class EnFiniteItemParams : public TParams {
+public:
+    EnFiniteItemParams() :
+    TParams("/param/th/EnFiniteItem.prm"),
+    PARAM_INIT(mIgnoreTime, 90),
+    PARAM_INIT(mLife, 480),
+    PARAM_INIT(mBlinkFeq, 3),
+    PARAM_INIT(mBlinkLife, 50)
+    { }
+
+    /* 0x0C */ TParamT<s32> mIgnoreTime;
+    /* 0x18 */ TParamT<s32> mLife;
+    /* 0x24 */ TParamT<s32> mBlinkFeq;
+    /* 0x30 */ TParamT<s32> mBlinkLife;
 };
 
 class EnFiniteItem : public EnItemThrowUp, private SaEnZakoUtility {
@@ -98,11 +130,7 @@ public:
 
     /* 0x1AC */ s32 mCurrentLife;
     /* 0x1B0 */ s32 mBlinkTimer;
-    /* 0x1B4 */ TParams mFiniteParams;
-    /* 0x1C0 */ TParamT<s32> mIgnoreTime;
-    /* 0x1D4 */ TParamT<s32> mLife;
-    /* 0x1E8 */ TParamT<s32> mBlinkFeq;
-    /* 0x1FC */ TParamT<s32> mBlinkLife;
+    /* 0x1B4 */ EnFiniteItemParams mFiniteParams;
 };
 
 
@@ -110,7 +138,7 @@ class EnKeyParams : public TParams {
 public:
     EnKeyParams() :
         TParams("/param/th/EnKey.prm"),
-        PARAM_INIT_THIS(sIgnoreColFrame, 10.0f)
+        PARAM_INIT(sIgnoreColFrame, 10.0f)
     { }
 
     f32 getIgnoreColFrame() const {
@@ -145,11 +173,20 @@ public:
     /* 0x210 */ bool _210;
 };
 
+class EnMarioItemParams : public TParams {
+public:
+    EnMarioItemParams() :
+        TParams("/param/th/EnItem.prm"),
+        PARAM_INIT(mFlagOnId, 0)
+    { }
+
+    /* 0xC */ TParamT<u8> mFlagOnId;
+};
+
 class EnMarioItem : public EnFiniteItem {
 public:
     EnMarioItem() :
-        mItemParams("/param/th/EnItem.prm"),
-        PARAM_INIT_EXT(mItemParams, mFlagOnId, 0)
+        mItemParams()
     { };
 
     virtual ~EnMarioItem() {};
@@ -167,18 +204,17 @@ public:
     virtual bool EnFiniteItem_fn_800D1318();
 
     /* 0x210 */ u32 _210;
-    /* 0x214 */ TParams mItemParams;
-    /* 0x220 */ TParamT<u8> mFlagOnId;
+    /* 0x214 */ EnMarioItemParams mItemParams;
 };
 
 class EnNegativeItemParams : public TParams {
 public:
     EnNegativeItemParams() :
         TParams("/param/th/EnNegativeItem.prm"),
-        PARAM_INIT_THIS(mScaleRatio, 0.3f),
-        PARAM_INIT_THIS(mScaleFrame, 300),
-        PARAM_INIT_THIS(mTailColor, JUtility::TColor(255, 0, 200, 255)),
-        PARAM_INIT_THIS(mTailLife, 30)
+        PARAM_INIT(mScaleRatio, 0.3f),
+        PARAM_INIT(mScaleFrame, 300),
+        PARAM_INIT(mTailColor, JUtility::TColor(255, 0, 200, 255)),
+        PARAM_INIT(mTailLife, 30)
     { }
 public:
     /* 0x0C */ TParamT<f32> mScaleRatio;

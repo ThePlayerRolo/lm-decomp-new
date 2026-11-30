@@ -2,6 +2,7 @@
 #define A_EN_BUILDER_HPP
 
 #include "Sato/EnemyTypicalStrategy.hpp"
+
 class AEnBuilder: public EnemyTypicalStrategy {
 public:
     AEnBuilder();

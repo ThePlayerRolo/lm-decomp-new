@@ -2,6 +2,7 @@
 #define A_EN_ITEMS_HPP
 
 #include "Sato/EnItems.hpp"
+
 class AEnNegativeItemRandom : public EnNegativeItem {
 public:
     AEnNegativeItemRandom();

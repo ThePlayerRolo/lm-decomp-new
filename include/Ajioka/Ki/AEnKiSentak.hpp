@@ -1,8 +1,8 @@
 #ifndef A_EN_KI_SENTAK_HPP
 #define A_EN_KI_SENTAK_HPP
 
+#include <JSystem/JAudio/JAInterface/JAIAnimation.hpp>
 
-#include "JSystem/JAudio/JAInterface/JAIAnimation.hpp"
 #include "Sato/EnemyStrategy.hpp"
 #include "Koga/CharacterEventObserver.hpp"
 
