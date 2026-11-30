@@ -386,15 +386,16 @@ void EnMarioItem::EnItem_fn_800D00A8() {
     _210 = getZako()->getCharacter()->get_B4();
 }
 
-static Koga::CharacterEvent::Message lbl_804D33E4 = Koga::CharacterEvent::MESSAGE_PLAYER_LEFT_ROOM;
 
-// https://decomp.me/scratch/0e4gE
 void EnMarioItem::EnItem_fn_800D00AC() {
+    static const Koga::CharacterEvent::Message lbl_804D33E4 = Koga::CharacterEvent::MESSAGE_PLAYER_LEFT_ROOM;
+
     EnFiniteItem::EnItem_fn_800D00AC();
     fn_800D11AC(getZako());
 
-    if (((_210 >> 16) & 0xFF) != ((getZako()->getCharacter()->get_B4() >> 16) & 0xFF)) {
-        getZako()->fn_800C0F08(lbl_804D33E4);
+    // TODO: Figure out what _B4 is
+    if ((u8)(_210 >> 16) != (u8)(getZako()->getCharacter()->get_B4() >> 16)) {
+        getZako()->fn_800C0F08(lbl_804D33E4); // Act as if Luigi left the room
     }
 }
 
