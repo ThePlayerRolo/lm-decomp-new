@@ -273,6 +273,9 @@ public:
 
     // From EnFiniteItem -> EnItemThrowUp
     virtual void onThrowUp();
+
+    /* 0x210 */ f32 _210;
+    /* 0x214 */ f32 _214;
 };
 
 class EnPearl : public EnJewel {
