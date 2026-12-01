@@ -8,9 +8,9 @@ JPorthead_ cmd_stay;
 /**
  * @TODO: Documentation
  */
-void Add_PortcmdOnce(u32* a1)
+void Add_PortcmdOnce(JPortCmd_* cmd)
 {
-	Add_Portcmd(&cmd_once, a1);
+	Add_Portcmd(&cmd_once, cmd);
 }
 
 /**
@@ -25,36 +25,35 @@ void Add_PortcmdStay(void)
 /**
  * @TODO: Documentation
  */
-int Set_Portcmd(int* a1, int a2, int a3)
+BOOL Set_Portcmd(JPortCmd_* cmd, JPortCallback callback, JPortArgs_* args)
 {
-	// Is this a struct? I have no idea
-	a1[5] = a2;
-	a1[6] = a3;
-	a1[3] = 0;
-	return 1;
+	cmd->callback = callback;
+	cmd->args = args;
+	cmd->queue = nullptr;
+	return TRUE;
 }
 
 /**
  * @TODO: Documentation
  */
-BOOL Add_Portcmd(JPorthead_* port, u32* a2)
+BOOL Add_Portcmd(JPorthead_* port, JPortCmd_* cmd)
 {
 	BOOL interrupt = OSDisableInterrupts();
 
-	if (a2[3]) {
+	if (cmd->queue != NULL) {
 		OSRestoreInterrupts(interrupt);
 		return FALSE;
 	}
 
-	if (port->_04) {
-		((int*)port->_04)[4] = (int)a2;
+	if (port->last != NULL) {
+		port->last->next = cmd;
 	} else {
-		port->_00 = (int)a2;
+		port->first = cmd;
 	}
 
-	port->_04 = (int)a2;
-	a2[4]     = 0;
-	a2[3]     = (int)port;
+	port->last = cmd;
+	cmd->next     = 0;
+	cmd->queue     = port;
 	OSRestoreInterrupts(interrupt);
 	return TRUE;
 }
@@ -62,20 +61,20 @@ BOOL Add_Portcmd(JPorthead_* port, u32* a2)
 /**
  * @TODO: Documentation
  */
-static int Get_Portcmd(JPorthead_* port)
+static JPortCmd_* Get_Portcmd(JPorthead_* port)
 {
-	u32 a = port->_00;
-	if (a) {
-		port->_00 = ((int*)port->_00)[4];
-		if (port->_00 == 0) {
-			port->_04 = 0;
+	JPortCmd_* cmd = port->first;
+	if (cmd != NULL) {
+		port->first = port->first->next;
+		if (port->first == NULL) {
+			port->last = 0;
 		}
-		((int*)a)[3] = 0;
+		cmd->queue = 0;
 	} else {
-		a = 0;
+		cmd = 0;
 	}
 
-	return a;
+	return cmd;
 }
 
 /**
@@ -101,14 +100,15 @@ void Cancel_PortcmdStay(void)
  */
 int Jac_Portcmd_Proc_Once(JPorthead_* port)
 {
-	u32 p;
-	while (1) {
-		p = Get_Portcmd(port);
-		if (!p) {
+	JPortCmd_* cmd;
+
+	while (TRUE) {
+		cmd = Get_Portcmd(port);
+		if (cmd == NULL) {
 			break;
 		}
-		// Ckit ahh moment unless someone figures out what type Get_Portcmd actually returns
-		((int (*)(int)) * (int*)(p + 0x14))(((int*)p)[6]);
+
+		cmd->callback(cmd->args);
 	}
 	return 0;
 }
@@ -118,14 +118,14 @@ int Jac_Portcmd_Proc_Once(JPorthead_* port)
  */
 int Jac_Portcmd_Proc_Stay(JPorthead_* port)
 {
-	u32 p = port->_00;
+	JPortCmd_* cmd = port->first;
 	while (1) {
-		if (!p) {
+		if (cmd == NULL) {
 			break;
 		}
-		((int (*)(int)) * (int*)(p + 0x14))(((int*)p)[6]);
+		cmd->callback(cmd->args);
 
-		p = ((u32*)p)[4];
+		cmd = cmd->next;
 	}
 	return 0;
 }
@@ -145,8 +145,8 @@ static s32 Portcmd_Main(void* a)
  */
 void Jac_Porthead_Init(JPorthead_* port)
 {
-	port->_00 = 0;
-	port->_04 = 0;
+	port->first = 0;
+	port->last = 0;
 }
 
 /**
@@ -157,31 +157,4 @@ void Jac_Portcmd_Init(void)
 	Jac_Porthead_Init(&cmd_once);
 	Jac_Porthead_Init(&cmd_stay);
 	Jac_RegisterPlayerCallback(Portcmd_Main, 0);
-}
-
-/**
- * @TODO: Documentation
- * @note UNUSED Size: 00001C
- */
-void JP_Pitch1Shot(void)
-{
-	// UNUSED FUNCTION
-}
-
-/**
- * @TODO: Documentation
- * @note UNUSED Size: 00006C
- */
-void JP_Start1Shot(void)
-{
-	// UNUSED FUNCTION
-}
-
-/**
- * @TODO: Documentation
- * @note UNUSED Size: 00004C
- */
-void JP_Stop1Shot(void)
-{
-	// UNUSED FUNCTION
 }

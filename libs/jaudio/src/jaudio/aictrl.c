@@ -328,10 +328,6 @@ MixCallback Jac_GetMixcallback(u8* mixmode)
 	return ext_mixcallback;
 }
 
-/**
- * @TODO: Documentation
- * @note UNUSED Size: 00000C
- */
 void Jac_RegisterMixcallback(MixCallback callback, u8 mixmode)
 {
 	ext_mixcallback = callback;

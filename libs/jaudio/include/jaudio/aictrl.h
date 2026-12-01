@@ -38,7 +38,7 @@ void Jac_UpdateDAC();
 void Jac_SetOutputMode(int mode);
 int Jac_GetOutputMode();
 void Jac_SetMixerLevel(f32, f32);
-
+void Jac_RegisterMixcallback(MixCallback callback, u8 mixmode);
 /////////////////////////////////////////////////////
 
 END_SCOPE_EXTERN_C
