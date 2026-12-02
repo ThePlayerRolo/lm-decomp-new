@@ -23,7 +23,7 @@ struct JAIPlayerParameter {
 struct JAISeqUpdateData {
     /* 0x00 */ u8 _0[0x4];
     /* 0x04 */ u32 mTrackInitFlags;
-    /* 0x08 */ u8 _8;
+    /* 0x08 */ u32 _8;
     /* 0x0C */ f32 mSeqVolume;
     /* 0x10 */ f32 mSeqPitch;
     /* 0x14 */ f32 mSeqFxmix;

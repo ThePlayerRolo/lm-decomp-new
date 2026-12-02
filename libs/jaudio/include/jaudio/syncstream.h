@@ -35,13 +35,13 @@ void StreamCheckBufferRemainSize(void);
 
 // size 0x10
 struct BufControl_ {
-	u8 state;         // _00
-	u8 maxBufCount;   // _01
-	u8 currentBufIdx; // _02
-	u8 activeBufIdx;  // _03
-	u32 usedSize;     // _04
-	u32 pos;          // _08
-	u32 mLength;      // _0C
+	/* 0x00 */ u8 state;
+	/* 0x01 */ u8 maxBufCount;
+	/* 0x02 */ u8 currentBufIdx;
+	/* 0x03 */ u8 activeBufIdx;
+	/* 0x04 */ u32 usedSize;
+	/* 0x08 */ u32 pos;
+	/* 0x0C */ u32 mLength;
 };
 
 enum AudioFormat {
@@ -53,65 +53,55 @@ enum AudioFormat {
 
 // size 0x20
 struct StreamHeader_ {
-	u32 fileSize;    // _00
-	u32 sampleCount; // _04
-	u16 sampleRate;  // _08
-	u16 audioFormat; // _0A
-	u16 _0C;         // _0C, unused
-	u16 frameRate;   // _0E
-	u32 _10[4];      // _10, unused
+	/* 0x00 */ u32 fileSize;
+	/* 0x04 */ u32 sampleCount;
+	/* 0x08 */ u16 sampleRate;
+	/* 0x0A */ u16 audioFormat;
+	/* 0x0C */ u16 _0C;
+	/* 0x0E */ u16 frameRate;
+	/* 0x10 */ u32 _10[4];
 };
 
-// TODO: This union and struct have incorrect offsets and sizes  and I am going crazy trying to make it work - ThePlayerRolo
-// size 0x2420
-union UNION_0x2420 {
-	StreamHeader_ header; // _00
-	// TODO: size is 0x1200
-	u8 data[0x400];      // _20
+union UNION_0x1200 {
+	/* 0x00 */ StreamHeader_ header;
+	/* 0x00 */ u8 data[0x1200];
 };
 
-// CONFIRMED SIZE: 0x1518C
+
 struct StreamCtrl_ {
-	union UNION_0x2420 data[4];   // _00
-	s16 leftChanBufs[2][0x2000];  // _0D8C0
-	s16 rightChanBufs[2][0x2000]; // _158C0
-	s16 loopBufs[2][0x1000];      // _1D8C0, PCM data?
-	BufControl_ buffCtrl[6];      // _218C0
-	BufControl_ buffCtrlExtra[2]; // _21920
-	BufControl_ buffCtrlMain;     // _21940
-	BufControl_ buffCtrlMain2;    // _21950
-	BufControl_ buffCtrlMain3;    // _21960
-	u32 remainingBytes;           // _21970
-	u32 bytesRead;                // _21974
-	u32 chunkSize;                // _21978
-	u32 lastLoadSize;             // _2197C
-	u32 samplesDecoded;           // _21980
-	u32 playbackState;            // _21984
-	StreamHeader_ header;         // _21988
-	BOOL autoStart;               // _219A8
-	BOOL stopRequested;           // _219AC
-	BOOL isPaused;                // _219B0
-	BOOL isAtEnd;                 // _219B4
-	DVDFileInfo fileinfo;         // _219B8
-	dspch_* dspch[2];             // _219F4
-	u32 totalSamples;             // _219FC
-	u32 loopSize;                 // _21A00
-	u32 _21A04;                   // _21A04
-	u32 frameCounter;             // _21A08
-	u32 controllerId;             // _21A0C
-	u32 streamId;                 // _21A10
-	StreamCallback syncCallback;  // _21A14
-	s16 leftAdpcmState[4];        // _21A18
-	s16 rightAdpcmState[4];       // _21A20
-	u16 volume[2];                // _21A28
-	f32 pitchRatio;               // _21A30
-	u8 isFromFile;                // _21A34
-	u32 updateFlags;              // _21A38
-	u32 _21A3C;                   // _21A3C
-	u32 samplesLoaded;            // _21A40
-	BOOL isBufferingComplete;     // _21A44
-	BOOL isLoadInProgress;        // _21A48
-	s32 bufferMargin;             // _21A4C
+	/* 0x0000 */ union UNION_0x1200 data[8];
+	s16 leftChanBufs[2][0x1000];
+	s16 rightChanBufs[2][0x1000];
+	s16 loopBufs[2][0x1000];
+	BufControl_ buffCtrl[8];
+	/* 0x5080 */ BufControl_ buffCtrlExtra[2];
+	/* 0x50A0 */ BufControl_ buffCtrlMain;
+	/* 0x50B0 */ BufControl_ buffCtrlMain2;
+	/* 0x50C0 */ BufControl_ buffCtrlMain3;
+	/* 0x50D0 */ u32 remainingBytes;
+	u32 bytesRead;
+	u32 chunkSize;
+	u32 lastLoadSize;
+	u32 samplesDecoded;
+	u32 playbackState;
+	StreamHeader_ header;
+	BOOL autoStart;
+	BOOL stopRequested;
+	BOOL isPaused;
+	BOOL isAtEnd;
+	DVDFileInfo fileinfo;
+	dspch_* dspch[2];
+	u32 totalSamples;
+	u32 loopSize;
+	u32 _21A04;
+	u32 frameCounter;
+	u32 controllerId;
+	u32 streamId;
+	StreamCallback syncCallback;
+	s16 leftAdpcmState[4];
+	u16 volume[2];
+	f32 pitchRatio;
+	u8 isFromFile;
 };
 
 END_SCOPE_EXTERN_C

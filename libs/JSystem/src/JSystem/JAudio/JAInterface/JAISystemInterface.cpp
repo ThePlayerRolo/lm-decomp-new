@@ -221,10 +221,10 @@ void JAISystemInterface::setSePortParameter(JPortArgs_* pPortArgs) {
 
 static s16* mixCallback(s32 curSample) {
     s32* tmp_1 = lbl_804D92F8;
-    void* temp_2 = lbl_804D92F0;
+    s16* temp_2 = (s16*)lbl_804D92F0;
 
-    s16* max = ((s16*)temp_2 + (s32)tmp_1);
-    if (tmp_1[0] >= lbl_804D92F4 - 0x8C0 || lbl_804D92EC == true) {
+    s16* max = (temp_2 + (s32)tmp_1);
+    if ((s32)tmp_1 >= lbl_804D92F4 - 0x8C0 || lbl_804D92EC == true) {
         lbl_804D92ED = false;
         lbl_804D92EC = false;
         Jac_RegisterMixcallback(nullptr, 0);

@@ -130,41 +130,19 @@ static void __LoadFin(s32 size, DVDFileInfo* fileinfo)
 
 		if (fileinfo == info) {
 			ctrl = &SC[i];
+			break;
 		}
 	}
-
-	ctrl->isLoadInProgress = FALSE;
 
 	u32 idx = ctrl->buffCtrlMain.currentBufIdx;
 
 	BufControl_* buff = &ctrl->buffCtrl[idx];
 
-	if (ctrl->isFromFile == 1) {
-		u8* data = (u8*)buff->mLength;
-		DCInvalidateRange(data, 0x20);
-
-		// what in tarnation
-		if (data[0] == 0xff && data[1] == 0xad && data[2] == 0xbe && data[3] == 0xef && data[4] == 0xde && data[5] == 0xad
-		    && data[6] == 0xbe && data[7] == 0xef) {
-			__DVDReadAsyncRetry();
-			return;
-		}
-	}
 
 	buff->state = 2;
 
 	ctrl->buffCtrlMain.currentBufIdx = (idx + 1) % ctrl->buffCtrlMain.maxBufCount;
 
-	if (ctrl->remainingBytes == 0) {
-		ctrl->isBufferingComplete = TRUE;
-		return;
-	}
-
-	if (ctrl->isFromFile == 0) {
-		return;
-	}
-
-	LoadADPCM(ctrl, 0);
 }
 
 /**
@@ -176,14 +154,6 @@ static void LoadADPCM(StreamCtrl_* ctrl, int r28)
 	u32 idx           = ctrl->buffCtrlMain.currentBufIdx;
 	BufControl_* buff = &ctrl->buffCtrl[idx];
 	u32 oldsize;
-#if defined(VERSION_G98P01_PIKIDEMO) || defined(VERSION_DPIJ01_PIKIDEMO)
-#else
-	STACK_PAD_VAR(2);
-#endif
-
-	if (ctrl->isLoadInProgress) {
-		return;
-	}
 
 	if (buff->state) {
 		return;
@@ -216,40 +186,24 @@ static void LoadADPCM(StreamCtrl_* ctrl, int r28)
 		ctrl->buffCtrlMain.pos     = 0;
 	}
 
-	u32 oldSize = ctrl->bytesRead;
-
-	ctrl->bytesRead += size;
-	ctrl->remainingBytes -= size;
-	ctrl->lastLoadSize = size;
-
 	switch (ctrl->isFromFile) {
 	case 0:
 	{
 		Jac_GetStreamData((u8*)buff->mLength, size);
-		__LoadFin(size, &ctrl->fileinfo);
+		__LoadFin(0, &ctrl->fileinfo);
 		break;
 	}
 	case 1:
 	{
-		u8* data = (u8*)buff->mLength;
-		data[0]  = 0xff;
-		data[1]  = 0xad;
-		data[2]  = 0xbe;
-		data[3]  = 0xef;
-		data[4]  = 0xde;
-		data[5]  = 0xad;
-		data[6]  = 0xbe;
-		data[7]  = 0xef;
-
-		DCStoreRange((void*)buff->mLength, size);
-
-		ctrl->isLoadInProgress = TRUE;
-
-		if (DVDReadAsyncPrio2(&ctrl->fileinfo, (void*)buff->mLength, size, oldSize, __LoadFin, 1) == FALSE) {
+		if (DVDReadAsyncPrio(&ctrl->fileinfo, (void*)buff->mLength, size, ctrl->bytesRead, __LoadFin, 2) == FALSE) {
 		}
 		break;
 	}
 	}
+
+	ctrl->bytesRead += size;
+	ctrl->remainingBytes -= size;
+	ctrl->lastLoadSize = size;
 }
 
 /**
@@ -326,12 +280,10 @@ BOOL StreamAudio_Start(u32 ctrlID, int soundId,  char* name, BOOL r6, BOOL r7, S
 	ctrl->remainingBytes      = ctrl->header.fileSize;
 	ctrl->totalSamples        = ctrl->header.sampleCount;
 	ctrl->samplesDecoded      = 0;
-	ctrl->samplesLoaded       = 0;
-	ctrl->isBufferingComplete = FALSE;
 	ctrl->frameCounter        = 0;
 	ctrl->playbackState       = 0;
 
-	for (i = 0; i < 6; i++) {
+	for (i = 0; i < 8; i++) {
 		ctrl->buffCtrl[i].state   = 0;
 		ctrl->buffCtrl[i].mLength = (u32)&ctrl->data[i]; // TODO: should be a pointer?
 	}
@@ -349,28 +301,22 @@ BOOL StreamAudio_Start(u32 ctrlID, int soundId,  char* name, BOOL r6, BOOL r7, S
 	switch (ctrl->header.audioFormat) {
 	case AUDIOFRMT_16BIT_PCM:
 	{
-		ctrl->chunkSize = 0x2400;
+		ctrl->chunkSize = 0x1200;
 		break;
 	}
 	case AUDIOFRMT_8BIT_PCM:
 	{
-		ctrl->chunkSize = 0x1200;
+		ctrl->chunkSize = 0x900;
 		break;
 	}
 	case AUDIOFRMT_ADPCM:
 	{
-		ctrl->chunkSize = 0x2400;
-		break;
-	}
-	case AUDIOFRMT_ADPCM4X:
-	{
-		ctrl->chunkSize = 0x2400;
+		ctrl->chunkSize = 0x1200;
 		break;
 	}
 	}
 
 	ctrl->autoStart        = r6;
-	ctrl->isLoadInProgress = FALSE;
 	LoadADPCM(ctrl, 1);
 
 	for (u32 i = 0; i < 2; i++) {
@@ -409,9 +355,6 @@ static s32 StreamAudio_Callback(void* data)
 	if (!ctrl->dspch[0]) {
 		for (channelIdx = 0; channelIdx < 2; channelIdx++) {
 			ctrl->dspch[channelIdx] = AllocDSPchannel(0, (u32)&ctrl->dspch[channelIdx]);
-#if defined(VERSION_GPIP01)
-			if (ctrl->dspch[channelIdx])
-#endif
 			{
 				ctrl->dspch[channelIdx]->prio = DSPCHAN_MAX_PRIO;
 			}
@@ -460,32 +403,13 @@ static s32 StreamAudio_Callback(void* data)
 
 		ctrl->frameCounter++;
 
-		u16 var_r3 = ctrl->loopSize - Get_DirectPCM_Counter(buff);
-		if (var_r3 == 0) {
-			var_r3 = ctrl->loopSize;
-		}
-		u32 var_r4                       = (ctrl->loopSize - var_r3) >> 10;
+		u32 var_r4 = (ctrl->loopSize - Get_DirectPCM_Counter(buff)) >> 10;
 		ctrl->buffCtrlMain3.activeBufIdx = var_r4;
 		if (ctrl->buffCtrlMain3.currentBufIdx != var_r4) {
 			bufferUpdatePending = 1;
 		} else {
 			bufferUpdatePending = 0;
 		}
-	}
-
-	if (ctrl->updateFlags) {
-		if (ctrl->updateFlags & 1) {
-			__StreamChgVolume(ctrl);
-		}
-
-		if (ctrl->updateFlags & 2) {
-			__StreamChgPitch(ctrl);
-		}
-
-		ctrl->updateFlags = 0;
-
-		DSP_FlushChannel(ctrl->dspch[0]->buffer_idx);
-		DSP_FlushChannel(ctrl->dspch[1]->buffer_idx);
 	}
 
 	if (ctrl->isPaused) {
@@ -496,9 +420,6 @@ static s32 StreamAudio_Callback(void* data)
 		DSP_FlushChannel(ctrl->dspch[1]->buffer_idx);
 
 		ctrl->playbackState = 6;
-#if defined(VERSION_G98P01_PIKIDEMO) || defined(VERSION_DPIJ01_PIKIDEMO)
-		Console_printf("Pausing... DELAY2 \n");
-#endif
 		return 0;
 	}
 
@@ -515,12 +436,8 @@ static s32 StreamAudio_Callback(void* data)
 		}
 	}
 
-	if (ctrl->isBufferingComplete == FALSE && ctrl->playbackState != 5 && ctrl->frameCounter != 0) {
-		DSPchannel_* buff = GetDspHandle(ctrl->dspch[0]->buffer_idx);
-		u32 size          = ctrl->totalSamples - Get_DirectPCM_Remain(buff);
-
-		ctrl->bufferMargin = ctrl->samplesLoaded - size;
-		if (ctrl->bufferMargin < 0x400) {
+	if (ctrl->remainingBytes != 0 && ctrl->playbackState != 5) {
+		if (ctrl->buffCtrlMain2.mLength < ctrl->buffCtrlMain3.usedSize) {
 			DSP_SetPauseFlag(ctrl->dspch[0]->buffer_idx, 1);
 			DSP_SetPauseFlag(ctrl->dspch[1]->buffer_idx, 1);
 
@@ -529,18 +446,10 @@ static s32 StreamAudio_Callback(void* data)
 
 			ctrl->playbackState = 5;
 		}
-#if defined(VERSION_G98P01_PIKIDEMO) || defined(VERSION_DPIJ01_PIKIDEMO)
-		else if (ctrl->samplesLoaded - size > 0x1000) {
-			Console_printf("Error:: Over Decode %d\n", ctrl->samplesLoaded - size);
-		}
-#endif
 	}
 
 	if (ctrl->playbackState == 5) {
-		DSPchannel_* buff = GetDspHandle(ctrl->dspch[0]->buffer_idx);
-		u32 size          = ctrl->totalSamples - Get_DirectPCM_Remain(buff);
-
-		if (ctrl->samplesLoaded - size > 0xc00 || ctrl->isBufferingComplete == TRUE) {
+		if (ctrl->buffCtrlMain2.mLength > ctrl->buffCtrlMain3.usedSize) {
 			DSP_SetPauseFlag(ctrl->dspch[0]->buffer_idx, 0);
 			DSP_SetPauseFlag(ctrl->dspch[1]->buffer_idx, 0);
 
@@ -548,12 +457,6 @@ static s32 StreamAudio_Callback(void* data)
 			DSP_FlushChannel(ctrl->dspch[1]->buffer_idx);
 
 			ctrl->playbackState = 1;
-		} else {
-			DSP_SetPauseFlag(ctrl->dspch[0]->buffer_idx, 1);
-			DSP_SetPauseFlag(ctrl->dspch[1]->buffer_idx, 1);
-
-			DSP_FlushChannel(ctrl->dspch[0]->buffer_idx);
-			DSP_FlushChannel(ctrl->dspch[1]->buffer_idx);
 		}
 	}
 
@@ -566,7 +469,7 @@ static s32 StreamAudio_Callback(void* data)
 		ctrl->buffCtrlExtra[ctrl->buffCtrlMain2.currentBufIdx].usedSize = 0;
 		ctrl->buffCtrlExtra[ctrl->buffCtrlMain2.currentBufIdx].pos      = size;
 
-		ctrl->buffCtrlMain.activeBufIdx = (ctrl->buffCtrlMain.activeBufIdx + 1) % 6;
+		ctrl->buffCtrlMain.activeBufIdx = (ctrl->buffCtrlMain.activeBufIdx + 1) % 8;
 
 		ctrl->buffCtrlMain2.currentBufIdx = (ctrl->buffCtrlMain2.currentBufIdx + 1) % 2;
 		ctrl->buffCtrlMain2.mLength += size;
@@ -598,34 +501,11 @@ static s32 StreamAudio_Callback(void* data)
 			} else {
 				ctrl->playbackState = 1;
 				ctrl->frameCounter++;
-#if defined(VERSION_GPIJ01_01) || defined(VERSION_G98P01_PIKIDEMO) || defined(VERSION_DPIJ01_PIKIDEMO)
-#else
-				u32 mode = Jac_GetOutputMode();
-#endif
 				for (channelIdx = 0; channelIdx < 2; channelIdx++) {
 					u16 pitch = (4096.0f * ctrl->header.sampleRate * ctrl->pitchRatio) / JAC_DAC_RATE;
 					Play_DirectPCM(ctrl->dspch[channelIdx], ctrl->loopBufs[channelIdx], ctrl->loopSize, ctrl->totalSamples);
-#if defined(VERSION_GPIJ01_01) || defined(VERSION_G98P01_PIKIDEMO) || defined(VERSION_DPIJ01_PIKIDEMO)
 					DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, channelIdx, ctrl->volume[channelIdx], 0);
 					DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, 1 - channelIdx, 0, 0);
-#else
-					switch (mode) {
-					case 0:
-					{
-						DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, channelIdx, ctrl->volume[channelIdx] * 0xBFFD / 0x10000,
-						                       0);
-						DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, 1 - channelIdx,
-						                       ctrl->volume[channelIdx] * 0xBFFD / 0x10000, 0);
-						break;
-					}
-					default:
-					{
-						DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, channelIdx, ctrl->volume[channelIdx], 0);
-						DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, 1 - channelIdx, 0, 0);
-						break;
-					}
-					}
-#endif
 					DSP_SetPitch(ctrl->dspch[channelIdx]->buffer_idx, pitch);
 					DSP_FlushChannel(ctrl->dspch[channelIdx]->buffer_idx);
 				}
@@ -821,9 +701,8 @@ static void __PcmToLoop(StreamCtrl_* ctrl)
 		}
 	}
 
-	DCStoreRangeNoSync(data1, ctrl->buffCtrlMain3.usedSize << 1);
-	DCStoreRangeNoSync(data2, ctrl->buffCtrlMain3.usedSize << 1);
-	ctrl->samplesLoaded += ctrl->buffCtrlMain3.usedSize;
+	DCStoreRange(data1, ctrl->buffCtrlMain3.usedSize * 2);
+	DCStoreRange(data2, ctrl->buffCtrlMain3.usedSize * 2);
 }
 
 /**
@@ -885,14 +764,10 @@ int StreamSyncPlayAudio(f32 f1, u32 ctrlID, int volumeL, int volumeR)
 	StreamCtrl_* ctrl = &SC[ctrlID];
 
 	if (ctrl->playbackState == 2) {
-		if (!ctrl->dspch[0]) {
-			return FALSE;
-		}
-
+		ctrl->autoStart  = FALSE;
 		ctrl->pitchRatio = f1;
 		ctrl->volume[0]  = volumeL;
 		ctrl->volume[1]  = volumeR;
-		ctrl->autoStart  = FALSE;
 		return TRUE;
 	}
 
@@ -981,19 +856,6 @@ static void __StreamChgVolume(StreamCtrl_* ctrl)
 /**
  * @TODO: Documentation
  */
-void StreamChgVolume(u32 ctrlID, int volumeL, int volumeR)
-{
-	StreamCtrl_* ctrl = &SC[ctrlID];
-
-	ctrl->volume[0] = volumeL;
-	ctrl->volume[1] = volumeR;
-
-	ctrl->updateFlags |= 1;
-}
-
-/**
- * @TODO: Documentation
- */
 int StreamGetCurrentFrame(u32 streamId, u32 id2)
 {
 	StreamCtrl_* ctrl = &SC[streamId];
@@ -1034,7 +896,7 @@ BOOL StreamSetDVDPause(u32 ctrlID, BOOL isPaused)
 	StreamCtrl_* ctrl = &SC[ctrlID];
 
 	if (!ctrl->dspch[0]) {
-		return FALSE;
+		return -1;
 	}
 
 	BOOL tmp = ctrl->isPaused;

@@ -955,7 +955,10 @@ jaudio/oneshot.c:
 
 jaudio/syncstream.c:
 	.text       start:0x801ABA80 end:0x801ACDE0
+	.data       start:0x80391B70 end:0x80391BD0
 	.bss        start:0x8049E4A0 end:0x804C87B8
+	.sbss       start:0x804D9458 end:0x804D9460
+	.sdata2     start:0x804DD460 end:0x804DD478
 
 jaudio/interleave.c:
 	.text       start:0x801ACDE0 end:0x801ACFE0
