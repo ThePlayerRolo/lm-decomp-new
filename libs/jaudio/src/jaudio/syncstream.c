@@ -48,63 +48,6 @@ void Stop_DirectPCM(dspch_* dspch)
 /**
  * @TODO: Documentation
  */
-void Play_DirectPCM(dspch_* dspch, s16* baseAddr, u16 loopStart, u32 length)
-{
-	DSPchannel_* buff = GetDspHandle(dspch->buffer_idx); // r3
-
-	buff->baseAddress       = (u32)baseAddr;
-	buff->isLooping         = FALSE;
-	buff->samplesSourceType = 0x21; // todo: find out what this is
-	buff->remainingLength   = length;
-	buff->loopAddress       = (u32)baseAddr;
-	buff->loopStartPosition = loopStart << 16;
-
-	DSP_SetMixerInitDelayMax(dspch->buffer_idx, 0);
-
-	for (u32 i = 0; i < 6; i++) {
-
-		if (i < 2) {
-			DSP_SetMixerInitVolume(dspch->buffer_idx, i, 0x7fff, 0);
-		} else {
-			DSP_SetMixerInitVolume(dspch->buffer_idx, i, 0, 0);
-		}
-
-		DSP_SetBusConnect(dspch->buffer_idx, i, i + 1);
-	}
-
-	DSP_SetPitch(dspch->buffer_idx, 0x800);
-	DSP_PlayStart(dspch->buffer_idx);
-	DSP_FlushChannel(dspch->buffer_idx);
-}
-
-/**
- * @TODO: Documentation
- * @note UNUSED Size: 000018
- */
-void Get_DirectPCM_LoopRemain(DSPchannel_* channel)
-{
-	// UNUSED FUNCTION
-}
-
-/**
- * @TODO: Documentation
- */
-u16 Get_DirectPCM_Counter(DSPchannel_* channel)
-{
-	return channel->currentPosition >> 16;
-}
-
-/**
- * @TODO: Documentation
- */
-u32 Get_DirectPCM_Remain(DSPchannel_* channel)
-{
-	return channel->remainingLength;
-}
-
-/**
- * @TODO: Documentation
- */
 static BOOL __DVDReadAsyncRetry()
 {
 }
@@ -402,8 +345,7 @@ static s32 StreamAudio_Callback(void* data)
 		}
 
 		ctrl->frameCounter++;
-
-		u32 var_r4 = (ctrl->loopSize - Get_DirectPCM_Counter(buff)) >> 10;
+		u32 var_r4 = (ctrl->loopSize - Get_DirectPCM_Counter(buff)) / 1024;
 		ctrl->buffCtrlMain3.activeBufIdx = var_r4;
 		if (ctrl->buffCtrlMain3.currentBufIdx != var_r4) {
 			bufferUpdatePending = 1;
@@ -502,7 +444,10 @@ static s32 StreamAudio_Callback(void* data)
 				ctrl->playbackState = 1;
 				ctrl->frameCounter++;
 				for (channelIdx = 0; channelIdx < 2; channelIdx++) {
-					u16 pitch = (4096.0f * ctrl->header.sampleRate * ctrl->pitchRatio) / JAC_DAC_RATE;
+					f32 sampleRate = 4096.0f * ctrl->header.sampleRate;
+					f32 pitchRaw = sampleRate * ctrl->pitchRatio;
+
+					u16 pitch = pitchRaw / JAC_DAC_RATE;
 					Play_DirectPCM(ctrl->dspch[channelIdx], ctrl->loopBufs[channelIdx], ctrl->loopSize, ctrl->totalSamples);
 					DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, channelIdx, ctrl->volume[channelIdx], 0);
 					DSP_SetMixerInitVolume(ctrl->dspch[channelIdx]->buffer_idx, 1 - channelIdx, 0, 0);

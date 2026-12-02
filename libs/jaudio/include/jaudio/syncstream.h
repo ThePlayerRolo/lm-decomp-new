@@ -32,6 +32,12 @@ void StreamCheckRemainBuffers(void);
 u8 StreamCheckAudioFormat(u32);
 void StreamCheckBufferEmpty(void);
 void StreamCheckBufferRemainSize(void);
+void Stop_DirectPCM(dspch_* dspch);
+
+// Functions linked into from JSystem c++
+void Play_DirectPCM(dspch_* dspch, s16* baseAddr, u16 loopStart, u32 length);
+u16 Get_DirectPCM_Counter(DSPchannel_* channel);
+u32 Get_DirectPCM_Remain(DSPchannel_* channel);
 
 // size 0x10
 struct BufControl_ {
@@ -74,11 +80,11 @@ struct StreamCtrl_ {
 	s16 rightChanBufs[2][0x1000];
 	s16 loopBufs[2][0x1000];
 	BufControl_ buffCtrl[8];
-	/* 0x5080 */ BufControl_ buffCtrlExtra[2];
-	/* 0x50A0 */ BufControl_ buffCtrlMain;
-	/* 0x50B0 */ BufControl_ buffCtrlMain2;
-	/* 0x50C0 */ BufControl_ buffCtrlMain3;
-	/* 0x50D0 */ u32 remainingBytes;
+	BufControl_ buffCtrlExtra[2];
+	BufControl_ buffCtrlMain;
+	BufControl_ buffCtrlMain2;
+	BufControl_ buffCtrlMain3;
+	u32 remainingBytes;
 	u32 bytesRead;
 	u32 chunkSize;
 	u32 lastLoadSize;
