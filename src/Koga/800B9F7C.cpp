@@ -19,7 +19,6 @@ namespace Koga {
         if (count > 0) {
             lbl_804D8C50 = new Mtx44[count];
             lbl_804D8C54 = new bool[count];
-
             //Some initalization code....
         }
     }

@@ -27,15 +27,17 @@ enum JAISoundState {
 	SOUNDSTATE_Stopping = 5,
 };
 
+// TODO: Review this
+struct JAIBasic_Wrapper {
+    /* 0x0 */ JAIBasic* mBasic;
+};
+
 class JAISound {
 public:
     JAISound();
 
     BOOL initMoveParameter(JAIMoveParaSet*, f32, u32);
     u32 getSeCategoryNumber();
-
-    // TODO: Review this
-    inline JAIBasic* getBasicPtr() const { return (JAIBasic*)*mBasicPtr; }
 
     void release();
     void* fn_80197D0C(); // change return type
@@ -44,6 +46,7 @@ public:
     JAISeqParameter* getSeqParameter();
     u32 getTrackPortRoute(u8, u8);
 
+    inline JAIBasic* getBasic() const { return mBasicWrapper->mBasic; }
 private:
     void setSeqInterVolume(u8 param, f32 volume, u32 moveTime);
     void setSeqInterPan(u8 param, f32 pan, u32 moveTime);
@@ -53,7 +56,14 @@ private:
     void setSeqTempoProportion(f32 tempo, u32 moveTime);
     void setSeqPortData(u8, u16, u32);
     void setTrackVolume(u8 param, f32 trackVolume, u32 moveTime);
-    void setTrackMuteSwitch(u8 param, u8 muteSwitch);
+    void setTrackMuteSwitch(u8 param, u8 target);
+    void setTrackMuteSwitchMulti(u8 param, u8 target);
+    void setTrackInterruptSwitch(u8 param, u8 target);
+    void setTrackPan(u8 param, f32 pan, u32 moveTime);
+    void setTrackPitch(u8 param, f32 pitch, u32 moveTime);
+    void setTrackFxmix(u8 param, f32 fxmix, u32 moveTime);
+    void setTrackDolby(u8 param, f32 dolby, u32 moveTime);
+    void setTrackPortData(u8, u8, u16);
 public:
 	/* 0x00 */ u8 mTrack;
 	/* 0x01 */ u8 mState;
@@ -64,7 +74,7 @@ public:
     /* 0x1C */ s32 _1C;
     /* 0x20 */ u8 _20[0x30 - 0x20];
     /* 0x30 */ JAISound** mMainSoundPPointer;
-    /* 0x34 */ void** mBasicPtr;
+    /* 0x34 */ JAIBasic_Wrapper* mBasicWrapper;
     /* 0x38 */ void* mCustomParameter;
     /* 0x3C */ void* mInfo;
 };

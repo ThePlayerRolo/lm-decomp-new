@@ -2,7 +2,7 @@
 #define A_EN_KI_SENTAK_HPP
 
 
-#include "JSystem/JAudio/JAInterface/JAIAnimation.hpp"
+#include <JSystem/JAudio/JAA/JAAAnimation.hpp>
 #include "Sato/EnemyStrategy.hpp"
 #include "Koga/CharacterEventObserver.hpp"
 
@@ -33,8 +33,7 @@ public:
 protected:
     /* 0x18 */ u32 m_18;
     /* 0x1c */ u32 m_1c[32];
-    /* 0x9c */ JAIAnimeSound m_JAIAnimeSound;
-    /* 0xfc */ // JAIAnimation, same as AEnKiBase
+    /* 0x9C */ JAAAnimation m_JAIAnimeSound;
 };
 
 #endif

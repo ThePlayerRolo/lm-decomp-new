@@ -5,14 +5,14 @@
 #include "jaudio/driverinterface.h"
 #include "jaudio/dspinterface.h"
 #include "jaudio/rate.h"
+#include "jaudio/debug.h"
 
 #include <stddef.h>
 
 #define DSPCH_LENGTH (64)
 static dspch_ DSPCH[DSPCH_LENGTH] ATTRIBUTE_ALIGN(32);
 
-static int old_time;
-static u32 history[10] = { 0xF4240 };
+static u32 history[16];
 
 /**
  * @TODO: Documentation
@@ -267,7 +267,7 @@ BOOL BreakLowerActiveDSPchannel(u8 id)
 	}
 
 	if (chan->prio == id) {
-		GetDspHandle(chan->buffer_idx);
+		DSPchannel_* dspChan = GetDspHandle(chan->buffer_idx);
 	}
 
 	if (chan->allocState != DSPCHAN_Free) {
@@ -275,14 +275,12 @@ BOOL BreakLowerActiveDSPchannel(u8 id)
 			chan->callbackTimer = chan->logicalChanCb(chan, DSPCHCB_StateChange);
 			chan->allocState = DSPCHAN_Stopping;
 		}
-		ForceStopDSPchannel(chan);
+		BOOL ret = ForceStopDSPchannel(chan);
 	} else {
 		return FALSE;
 	}
 
 	return TRUE;
-
-	STACK_PAD_VAR(2);
 }
 
 /**
@@ -294,29 +292,38 @@ void UpdateDSPchannel(dspch_* chan)
 	// UNUSED FUNCTION
 }
 
-/**
- * @TODO: Documentation
- */
 void UpdateDSPchannelAll()
 {
-	// Calculate delta time since last update
-	int tick = OSGetTick();
-	u32 old  = tick - old_time;
-	old_time = tick;
+	static u32 old_time = 0;
 
-	// Get subframe index based on DSP sync status and store timing history
-	int subframeIdx      = JAC_SUBFRAMES - DspSyncCountCheck();
-	history[subframeIdx] = old;
+	if (old_time == 0) {
+		int tick = OSGetTime();
+		old_time = tick;
 
-	// Break lower priority DSP channels if timing variance is within tolerance
-	if (subframeIdx != 0 && (f32)history[0] / (f32)old < 1.1f) {
-		BreakLowerActiveDSPchannel(DSPCHAN_MAX_PRIO - 1);
+		for (s32 i = 0; i < JAC_SUBFRAMES; i++) {
+			history[i] = 0;
+		}
+
+		history[0] = 0x989680;
+	} else {
+		// Calculate delta time since last update
+		int tick = OSGetTime();
+		u32 old  = tick - old_time;
+		old_time = tick;
+
+		// Get subframe index based on DSP sync status and store timing history
+		int subframeIdx      = JAC_SUBFRAMES - DspSyncCountCheck();
+		history[subframeIdx] = old;
+
+		// Break lower priority DSP channels if timing variance is within tolerance
+		if (subframeIdx != 0 && (f32)history[0] / (f32)old < 1.1f) {
+			BreakLowerActiveDSPchannel(0xFF);
+		}
 	}
 
 	// Update all DSP channels
 	for (u32 i = 0; i < DSPCH_LENGTH; i++) {
 		dspch_* chan     = &DSPCH[i];
-		dspch_** chanptr = &chan;
 
 		// Skip free channels
 		if (chan->allocState == DSPCHAN_Free) {
@@ -341,6 +348,8 @@ void UpdateDSPchannelAll()
 		}
 
 		// Handle aging and release timing
+		JAUDIO_PRINT("UpdateDSPchannelAll: channel=%x\n", chan);
+
 		if (!buf->endRequested) {
 			buf->ageCounter++;
 			if (buf->ageCounter == chan->releaseTime && chan->logicalChanCb) {
@@ -373,5 +382,5 @@ void UpdateDSPchannelAll()
 	EntryCheck_WaitDSPChannel();
 	PPCSync();
 
-	STACK_PAD_VAR(9);
+	STACK_PAD_VAR(8);
 }

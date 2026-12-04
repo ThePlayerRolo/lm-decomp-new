@@ -19,6 +19,10 @@ public:
 	u8 mEnable : 1;
 };
 
+struct JAISeParameter {
+	// ...
+};
+
 struct JAISeqParameter {
 	/* 0x000 */ u32 mSeqHandle;
     /* 0x004 */ JAIMoveParaSet mTempo;
@@ -47,9 +51,13 @@ struct JAISeqParameter {
 	/* 0x1784 */ u32 mTrackDolbyUpdate;
 	/* 0x1788 */ u32 mTrackFirUpdate;
 	/* 0x178C */ u32 mTrackPortUpdate;
-    /* 0x1764 */ u8 _1790[0x17B0 - 0x1790];
+    /* 0x1790 */ u8 mTrackInterruptSwitch[32];
     /* 0x17B0 */ MuteBit mMuteBits[32];
     /* 0x17D0 */ JAISeqUpdateData* mUpdateData;
+};
+
+struct JAIStreamParameter {
+	// ...
 };
 
 #endif

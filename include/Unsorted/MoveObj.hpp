@@ -1,7 +1,7 @@
 #ifndef MOVE_OBJ_HPP
 #define MOVE_OBJ_HPP
 
-#include <JSystem/JAudio/JAInterface/JAIAnimation.hpp>
+#include <JSystem/JAudio/JAA/JAAAnimation.hpp>
 #include <JSystem/JGeometry/JGVec3.hpp>
 #include <types.h>
 #include <dolphin/mtx.h>
@@ -95,9 +95,9 @@ public:
     /* 0x10C */ JGeometry::TVec3<f32> _10C;
     /* 0x118 */ u8 _118[0x53C - 0x118];
 
-    /* 0x53C */ JAIAnimeSound mAnimeSound;
+    /* 0x53C */ JAAAnimation mAnimeSound;
 
-    /* 0x5D4 */ u8 _5D4[0x788 - 0x5d4];
+    /* 0x5C4 */ u8 _5C4[0x788 - 0x5C4];
 
     /* 0x788 */ s32 _788;
 };

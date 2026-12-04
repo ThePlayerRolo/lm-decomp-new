@@ -36,6 +36,8 @@ public:
 
 public:
     /* 0x00C */ JAIBasic_unkStructC _C[4];
+    /* 0x03C */ u8 _3C[0x41 - 0x3C];
+    /* 0x041 */ u8 _41;
 };
 
 #endif

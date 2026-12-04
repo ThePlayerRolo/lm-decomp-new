@@ -1,7 +1,7 @@
 #ifndef A_EN_KI_BASE_HPP
 #define A_EN_KI_BASE_HPP
 
-#include "JSystem/JAudio/JAInterface/JAIAnimation.hpp"
+#include "JSystem/JAudio/JAA/JAAAnimation.hpp"
 #include "Sato/EnemyStrategy.hpp"
 
 class AEnKiBase : public EnemyStrategy {
@@ -30,8 +30,7 @@ protected:
     /* 0x14 */ void* m_14;
     /* 0x18 */ u32 m_18;
     /* 0x1c */ u32 m_1c[32];
-    /* 0x9c */ JAIAnimeSound m_JAIAnimeSound;
-    /* 0xfc */ // JAAAnimation ctor push its vtable here
+    /* 0x9c */ JAAAnimation m_JAIAnimeSound;
 };
 
 #endif
