@@ -7,38 +7,38 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[0x6] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_0_Init,
         (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_1_Init,
         (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_1_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_2_Init,
         (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_2_Behavior
     },
 
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_3_Init,
         (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_3_Behavior
     },
 
     {
-        STRAT_STATE_5, 
-        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_5_Init, 
+        STRAT_STATE_5,
+        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_5_Init,
         (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_5_Behavior
     },
 
     {
-        STRAT_STATE_4, 
-        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_4_Init, 
+        STRAT_STATE_4,
+        (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_4_Init,
         (EnemyStrategyStateFn)&SaEnKoopaTelesa::state_4_Behavior
     },
 };
@@ -58,7 +58,7 @@ void SaEnKoopaTelesa::doBehaviorInit() {
 
     if (state != nullptr) {
         (this->*state->mBehaviorInitFunc)();
-    }    
+    }
 }
 
 bool SaEnKoopaTelesa::state_0_Init(){ return true; }
@@ -79,6 +79,6 @@ void SaEnKoopaTelesa::SaEnTelesaBase_vt_0F(){}
 void SaEnKoopaTelesa::SaEnTelesaBase_vt_14(){}
 
 bool SaEnKoopaTelesa::vt_14() { return true; }
-bool SaEnKoopaTelesa::onCaptureEnd(Koga::CharacterEvent* msg) { return true; }
-bool SaEnKoopaTelesa::onCaptureBegin(Koga::CharacterEvent* msg) { return true; }
+bool SaEnKoopaTelesa::onCaptureEnd(Koga::CharacterEvent* pMsg) { return true; }
+bool SaEnKoopaTelesa::onCaptureBegin(Koga::CharacterEvent* pMsg) { return true; }
 bool SaEnKoopaTelesa::onCollideWithPlayer(CharacterEvent* msg) { return true; }

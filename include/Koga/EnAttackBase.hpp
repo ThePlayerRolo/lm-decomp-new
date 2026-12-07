@@ -9,19 +9,18 @@
 #include <Sato/EnemyStrategy.hpp>
 #include "Sato/EnZako.hpp"
 
-class EnAttackBaseParams {
+class EnAttackBaseParams : public TParams {
 public:
-    EnAttackBaseParams() : 
-        mParams("/param/th/EnAttackBase.prm"),
-        mDamage(&mParams, 0, "mDamage", TBaseParam::calcKeyCode("mDamage")),
-        mAttackType(&mParams, 0, "mAttackType", TBaseParam::calcKeyCode("mAttackType"))
+    EnAttackBaseParams() :
+        TParams("/param/th/EnAttackBase.prm"),
+        PARAM_INIT(mDamage, 0),
+        PARAM_INIT(mAttackType, 0)
     {
     }
 
 public:
-    /* 0x00 */ TParams mParams;
-    /* 0x0C */ TParamT<long> mDamage;
-    /* 0x20 */ TParamT<short> mAttackType;
+    /* 0x0C */ TParamT<s32> mDamage;
+    /* 0x20 */ TParamT<s16> mAttackType;
 };
 
 class EnAttackBase : public EnemyStrategy, public Koga::CharacterEventObserver {
@@ -31,8 +30,8 @@ public:
     /* 0x70 */ virtual EnAttackBaseParams* vt_70();
 
     void EnAttackBase_fn_800DDD5C(void*);
-    bool EnAttackBase_fn_800DDDD8(const char* filePath);
-    void EnAttackBase_fn_800DDE3C();
+    bool loadAttackParams(const char* pFilePath);
+    void sendAttack();
     void EnAttackBase_fn_800DDEC8();
     bool EnAttackBase_fn_800DDED4();
     s32 EnAttackBase_fn_800DDF58();

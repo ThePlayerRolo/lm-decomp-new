@@ -46,7 +46,7 @@ template <> class TVec3<f32> : public Vec {
 public:
 	TVec3() { }
 
-	TVec3(const Vec& b) { set(b.x, b.y, b.z); }
+	TVec3(const Vec& other) { *(Vec*)this = *(Vec*)&other; }
 
 	template <class T> TVec3(T x_, T y_, T z_) { set(x_, y_, z_); }
 
@@ -119,16 +119,12 @@ public:
 
 	void sub(const TVec3& translate)
 	{
-		x -= translate.x;
-		y -= translate.y;
-		z -= translate.z;
+		PSVECSubtract(this, &translate, this);
 	}
 
 	void sub(const TVec3& fst, const TVec3& snd)
 	{
-		x = fst.x - snd.x;
-		y = fst.y - snd.y;
-		z = fst.z - snd.z;
+		PSVECSubtract(&fst, &snd, this);
 	}
 
 	void mul(const TVec3& b)
@@ -195,16 +191,9 @@ public:
 		return x * other.x + y * other.y + z * other.z;
 	}
 
-	// Incorrect!!!
 	void cross(const TVec3& a, const TVec3& b)
 	{
-		f32 _x = a.y * b.z - a.z * b.y;
-		f32 _y = a.z * b.x - a.x * b.z;
-		f32 _z = a.x * b.y - a.y * b.x;
-
-		x = _x;
-		y = _y;
-		z = _z;
+		PSVECCrossProduct(&a, &b, this);
 	}
 
 	// Incorrect!!!
@@ -255,7 +244,7 @@ public:
 
 	f32 squared() const { return dot(*this); }
 
-	f32 length() const { return TUtil<f32>::sqrt(squared()); }
+	f32 length() const { return VECMag(*this); }
 
 	// @fabricated
 	f32 length2() const { return length(); }
@@ -264,7 +253,7 @@ public:
 
 	void setLength(f32 length) { setLength(*this, length); }
 
-	void normalize() { setLength(*this, TUtil<f32>::one()); }
+	void normalize() { PSVECNormalize(this, this); }
 
 	void normalize(const TVec3& other) { setLength(other, TUtil<f32>::one()); }
 
@@ -310,5 +299,9 @@ public:
 typedef TVec3<f32> TVec3f;
 
 } // namespace JGeometry
+
+// TODO: TVec3f and Vec is weird in this game, review this
+#define CONVERT_VEC_REF(vec) *(JGeometry::TVec3f*)&vec
+#define CONVERT_VEC_PTR(vec) (JGeometry::TVec3f*)vec
 
 #endif

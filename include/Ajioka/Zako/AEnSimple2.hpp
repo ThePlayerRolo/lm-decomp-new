@@ -14,8 +14,8 @@ public:
     virtual void doBehaviorInit();
 
     // From AEnZakoBase -> CharacterEventObserver
-    virtual bool onSprayedWithFire(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithWater(Koga::CharacterEvent* msg);
+    virtual bool onSprayedWithFire(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithWater(Koga::CharacterEvent* pMsg);
 
     // From AEnZakoBase
     virtual void AEnZakoBase_fn_800F5FA8();

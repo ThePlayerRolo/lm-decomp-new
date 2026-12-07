@@ -7,7 +7,7 @@
 #include "System/Memory.hpp"
 #include "System/DataOnly.hpp"
 #include "System/ResetGX.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 
 #include "System/Scenes/MainGameSceneUtil1.hpp"
 #include "System/Scenes/MainGameSceneUtil2.hpp"
@@ -86,7 +86,7 @@ namespace MainGameScene {
 
             fn_80046864();
             fn_80160138(lbl_803D990C);
-            
+
             switch (lbl_804D80D0) {
                 case 0:
                     break;
@@ -108,18 +108,18 @@ namespace MainGameScene {
                 break;
             case 1:
                 resetGXState();
-                lbl_803A3820.fn_80008654();
+                gCamera.fn_80008654();
                 GXSetViewportJitter(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, 1);
                 GXSetScissor(0, 0, 640, 480);
                 fn_80121AFC();
                 break;
             case 2:
-                lbl_803A3820.fn_80008654();
+                gCamera.fn_80008654();
                 GXSetViewportJitter(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, 1);
                 GXSetScissor(0, 0, 640, 480);
                 fn_80029FA0();
                 fn_8002A17C();
-                Mtx* pMtx = &lbl_803A3820._18C;
+                Mtx* pMtx = &gCamera._18C;
                 fn_801604FC(lbl_803D990C, pMtx);
                 fn_80045D18();
                 break;

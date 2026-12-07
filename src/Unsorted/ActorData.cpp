@@ -1,7 +1,7 @@
 #include "Unsorted/ActorData.hpp"
 #include "Koga/EnTypesManager.hpp"
 
-ActorData ActorData::sActorData[381] = {
+ActorData ActorData::sActorData[ACTOR_COUNT] = {
     {0, 0, 0, 2, 0, -1, -1, "luige"},
     {0, 0, 0, 0xA, 0x800, -1, -1, "waluige"},
     {0x14, 3, 0, 2, 0x800, -1, -1, "dluige01"},

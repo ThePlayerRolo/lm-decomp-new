@@ -16,10 +16,10 @@
 #include "System/Yay0.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/ResetGX.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/8000A0D0.hpp"
+#include "System/GameArchives.hpp"
 
-#include "Unsorted/staticDataAramData.h"
 #include "macros.h"
 
 enum BootSceneState {
@@ -58,11 +58,11 @@ namespace BootScene {
     static void draw();
 
     Scene sBootScene = {
-        "BOOT", 
-        1, 
-        init, 
-        update, 
-        draw, 
+        "BOOT",
+        1,
+        init,
+        update,
+        draw,
         destroy
     };
 
@@ -76,11 +76,11 @@ namespace BootScene {
     static J2DPicture* nintendoLogoPicture;
     static JKRMemArchive* staticDataArchive;
 
-    void dvdFileOpenCallback(void* param_1, DiscFileInfo* param_2) {
-        u8* block = reinterpret_cast<u8*>(JKRAllocFromHeap(nullptr, getYay0ArcSize(param_2->mFileBuffer), 32));
-        decompressYay0(param_2->mFileBuffer, block);
-        freeMem(param_2->mFileBuffer);
-        fn_80066FAC(new JKRMemArchive(block, 0, MBF_0));
+    void dvdFileOpenCallback(void* param_1, DiscFileInfo* pFileInfo) {
+        u8* block = reinterpret_cast<u8*>(JKRAllocFromHeap(nullptr, getYay0ArcSize(pFileInfo->mFileBuffer), 32));
+        decompressYay0(pFileInfo->mFileBuffer, block);
+        freeMem(pFileInfo->mFileBuffer);
+        setGameArc(new JKRMemArchive(block, 0, MBF_0));
     }
 
     void loadStaticDataArchives() {
@@ -127,12 +127,11 @@ namespace BootScene {
         do { } while(fn_80188740() == true);
     }
 
-    // problems but can't create a scratch because tu is too big lol
     void init() {
         sBootSceneState = BOOT_IDLE;
         sBootReady = 0;
         sSystemHeap->becomeCurrentHeap();
-        unk_lbl_803A3820::fn_80009490();
+        Camera::defaultCamera();
         fn_8005FD80();
         setCurHeapGroupId(8);
         fn_8003EB44();
@@ -185,9 +184,9 @@ namespace BootScene {
     // problems but can't create a scratch because tu is too big lol
     void draw() {
         static s32 bootSceneFrameCount = 0;
-        
+
         resetGXState();
-        lbl_803A3820.fn_80008654();
+        gCamera.fn_80008654();
         GXSetChanMatColor(GX_COLOR0A0, sLogoMatColor);
         setViewportJitter(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         GXSetScissor(0, 0, 640, 480);
@@ -197,11 +196,11 @@ namespace BootScene {
         Mtx mtx;
         u16 temp = lbl_804D8118;
         fn_8000A40C(0.2f, 0.2f, 0.2f, 0.0f, 0.0f, 0.0f, mtx, 0, 0, temp);
-        PSMTXConcat(lbl_803A3820._18C, mtx, mtx);
+        PSMTXConcat(gCamera._18C, mtx, mtx);
         GXLoadNrmMtxImm(mtx, 0);
         temp = lbl_804D8118;
         fn_8000A40C(0.2f, 0.2f, 0.2f, 0.0f, 0.0f, lbl_804D811C, mtx, 0, 0, temp);
-        PSMTXConcat(lbl_803A3820._18C, mtx, mtx);
+        PSMTXConcat(gCamera._18C, mtx, mtx);
         GXLoadNrmMtxImm(mtx, 0);
         J2DOrthoGraph graph(0, 0, 640, 480);
         graph.setPort();

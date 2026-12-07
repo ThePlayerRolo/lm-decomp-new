@@ -1,8 +1,8 @@
 #ifndef A_EN_KI_SENTAK_HPP
 #define A_EN_KI_SENTAK_HPP
 
+#include <JSystem/JAudio/JAInterface/JAIAnimation.hpp>
 
-#include "JSystem/JAudio/JAInterface/JAIAnimation.hpp"
 #include "Sato/EnemyStrategy.hpp"
 #include "Koga/CharacterEventObserver.hpp"
 
@@ -18,7 +18,7 @@ public:
     virtual void doBehaviorInit();
 
     // From Koga::CharacterEventObserver
-    virtual bool vt_48(Koga::CharacterEvent* msg);
+    virtual bool vt_48(Koga::CharacterEvent* pMsg);
 
     // ptmf for EnemyStrategy
     bool state_0_Init();

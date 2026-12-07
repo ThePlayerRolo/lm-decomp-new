@@ -14,11 +14,11 @@ public:
     virtual void doBehaviorInit();
 
     // Koga::CharacterEventObserver
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithWater(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithFire(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithIce(Koga::CharacterEvent* msg);
-    virtual bool onPlayerTapped(Koga::CharacterEvent* msg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithWater(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithFire(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithIce(Koga::CharacterEvent* pMsg);
+    virtual bool onPlayerTapped(Koga::CharacterEvent* pMsg);
 
 
     // From this class, args/return types not provided

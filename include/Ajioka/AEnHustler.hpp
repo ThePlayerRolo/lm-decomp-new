@@ -8,20 +8,20 @@ class AEnHustler : public EnemyTypicalStrategy {
 public:
     AEnHustler();
     virtual ~AEnHustler();
-    
+
     // From EnemyTypicalStrategy -> EnemyStrategyDecorator -> EnemyStrategy
     virtual bool vt_14();
     virtual void doBehavior();
     virtual void doBehaviorInit();
 
     // From EnemyTypicalStrategy -> Koga::CharacterEventObserver
-    virtual bool onFishingBegin(Koga::CharacterEvent* msg);
-    virtual bool onCollideWithPlayer(Koga::CharacterEvent* msg);
-    virtual bool vt_18(Koga::CharacterEvent* msg);
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
-    virtual bool onEnteredFlashlightBeam(Koga::CharacterEvent* msg);
-    virtual bool vt_48(Koga::CharacterEvent* msg);
-    
+    virtual bool onFishingBegin(Koga::CharacterEvent* pMsg);
+    virtual bool onCollideWithPlayer(Koga::CharacterEvent* pMsg);
+    virtual bool vt_18(Koga::CharacterEvent* pMsg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
+    virtual bool onEnteredFlashlightBeam(Koga::CharacterEvent* pMsg);
+    virtual bool vt_48(Koga::CharacterEvent* pMsg);
+
     // ptmf
     bool state_0_Init();
     bool state_0_Behavior();

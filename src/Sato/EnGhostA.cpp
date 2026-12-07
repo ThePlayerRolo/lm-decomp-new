@@ -7,74 +7,74 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[0xC] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&EnGhostA::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&EnGhostA::state_0_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_0_Behavior
     },
 
     {
-        STRAT_STATE_B, 
-        (EnemyStrategyStateFn)&EnGhostA::state_B_Init, 
+        STRAT_STATE_B,
+        (EnemyStrategyStateFn)&EnGhostA::state_B_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_B_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&EnGhostA::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&EnGhostA::state_1_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_1_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&EnGhostA::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&EnGhostA::state_2_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_2_Behavior
     },
 
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&EnGhostA::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&EnGhostA::state_3_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_3_Behavior
     },
 
     {
-        STRAT_STATE_4, 
-        (EnemyStrategyStateFn)&EnGhostA::state_4_Init, 
+        STRAT_STATE_4,
+        (EnemyStrategyStateFn)&EnGhostA::state_4_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_4_Behavior
     },
 
     {
-        STRAT_STATE_5, 
-        (EnemyStrategyStateFn)&EnGhostA::state_5_Init, 
+        STRAT_STATE_5,
+        (EnemyStrategyStateFn)&EnGhostA::state_5_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_5_Behavior
     },
 
     {
-        STRAT_STATE_6, 
-        (EnemyStrategyStateFn)&EnGhostA::state_6_Init, 
+        STRAT_STATE_6,
+        (EnemyStrategyStateFn)&EnGhostA::state_6_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_6_Behavior
     },
 
     {
-        STRAT_STATE_7, 
-        (EnemyStrategyStateFn)&EnGhostA::state_7_Init, 
+        STRAT_STATE_7,
+        (EnemyStrategyStateFn)&EnGhostA::state_7_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_7_Behavior
     },
 
     {
-        STRAT_STATE_8, 
-        (EnemyStrategyStateFn)&EnGhostA::state_8_Init, 
+        STRAT_STATE_8,
+        (EnemyStrategyStateFn)&EnGhostA::state_8_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_8_Behavior
     },
 
     {
-        STRAT_STATE_9, 
-        (EnemyStrategyStateFn)&EnGhostA::state_9_Init, 
+        STRAT_STATE_9,
+        (EnemyStrategyStateFn)&EnGhostA::state_9_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_9_Behavior
     },
 
     {
-        STRAT_STATE_A, 
-        (EnemyStrategyStateFn)&EnGhostA::state_A_Init, 
+        STRAT_STATE_A,
+        (EnemyStrategyStateFn)&EnGhostA::state_A_Init,
         (EnemyStrategyStateFn)&EnGhostA::state_A_Behavior
     },
 };
@@ -89,7 +89,7 @@ EnRotationFar::~EnRotationFar() {
 }
 
 EnRotationNear::~EnRotationNear() {
-    
+
 }
 
 
@@ -115,43 +115,43 @@ bool EnGhostA::vt_14() {
 }
 
 
-bool EnGhostA::onCollideWithPlayer(Koga::CharacterEvent* msg) {
+bool EnGhostA::onCollideWithPlayer(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onSprayedWithFire(Koga::CharacterEvent* msg) {
+bool EnGhostA::onSprayedWithFire(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onSprayedWithIce(Koga::CharacterEvent* msg) {
+bool EnGhostA::onSprayedWithIce(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onSprayedWithWater(Koga::CharacterEvent* msg) {
+bool EnGhostA::onSprayedWithWater(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onEnteredFlashlightBeam(Koga::CharacterEvent* msg) {
+bool EnGhostA::onEnteredFlashlightBeam(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::vt_18(Koga::CharacterEvent* msg) {
+bool EnGhostA::vt_18(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onFishingBegin(Koga::CharacterEvent* msg) {
+bool EnGhostA::onFishingBegin(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onCaptureBegin(Koga::CharacterEvent* msg) {
+bool EnGhostA::onCaptureBegin(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+bool EnGhostA::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool EnGhostA::onPlayerEnteredRoom(Koga::CharacterEvent* msg) {
+bool EnGhostA::onPlayerEnteredRoom(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
@@ -284,5 +284,5 @@ void EnGhostA::EnGhostA_fn_800C902C() {
 }
 
 EnGhostA::~EnGhostA() {
-    
+
 }

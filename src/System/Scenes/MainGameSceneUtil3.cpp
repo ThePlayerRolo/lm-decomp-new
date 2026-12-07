@@ -12,7 +12,7 @@
 #include "System/Memory.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/ResetGX.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/80009584.hpp"
 
 namespace MainGameScene {
@@ -60,7 +60,7 @@ namespace MainGameScene {
             }
 
             fn_80046864();
-            
+
             switch (lbl_804D80E0) {
                 case 1:
                     break;
@@ -82,13 +82,13 @@ namespace MainGameScene {
                 break;
             case 2:
                 resetGXState();
-                lbl_803A3820.fn_80008654();
+                gCamera.fn_80008654();
                 GXSetViewportJitter(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, 1);
                 GXSetScissor(0, 0, 640, 480);
                 fn_80121AFC();
                 break;
             case 3:
-                lbl_803A3820.fn_80008654();
+                gCamera.fn_80008654();
                 GXSetViewportJitter(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, 1);
                 GXSetScissor(0, 0, 640, 480);
                 fn_80121AFC();
@@ -98,7 +98,7 @@ namespace MainGameScene {
         fn_8005DF84();
         fn_8003E7B0(0);
     }
-    
+
     void fn_8000CB78() {
         if (lbl_804D80E0 != 0 && lbl_804D80C4 == 3) {
             SceneManager::sSceneChangePending = FALSE;

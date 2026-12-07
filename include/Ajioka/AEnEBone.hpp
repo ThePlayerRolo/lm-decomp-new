@@ -14,7 +14,7 @@ public:
     virtual void doBehaviorInit();
 
     // From Koga::CharacterEventObserver
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
 
     // ptmf
     bool state_0_Init();

@@ -13,7 +13,7 @@ public:
     EnemyTypicalStrategy() {};
     /* 0x08 */ virtual ~EnemyTypicalStrategy() { };
 
-    /* 0x38 */ virtual bool onFishingBegin(Koga::CharacterEvent* msg);
+    /* 0x38 */ virtual bool onFishingBegin(Koga::CharacterEvent* pMsg);
 
 
 private:

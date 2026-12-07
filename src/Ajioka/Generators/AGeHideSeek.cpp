@@ -132,7 +132,7 @@ bool AGeHideSeek::state_0_Behavior() { return true; }
 bool AGeHideSeek::state_1_Init() { return true; }
 
 bool AGeHideSeek::state_1_Behavior() {
-    if (getFlagValue(mEnabledFlag)) {
+    if (EventScript::getFlagValue(mEnabledFlag)) {
         u32 uVar1 = fn_80017ADC(mGeneratorPos, -1);
         // todo: needs to struct not decompiled yet
     }

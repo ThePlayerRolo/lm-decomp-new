@@ -15,15 +15,15 @@ public:
     virtual void doBehaviorInit();
 
     // From EnAttackBase -> Koga::CharacterEventObserver
-    virtual bool onCollideWithPlayer(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithWater(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithFire(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithIce(Koga::CharacterEvent* msg);
-    virtual bool vt_18(Koga::CharacterEvent* msg);
-    virtual bool onFishingBegin(Koga::CharacterEvent* msg);
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
+    virtual bool onCollideWithPlayer(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithWater(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithFire(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithIce(Koga::CharacterEvent* pMsg);
+    virtual bool vt_18(Koga::CharacterEvent* pMsg);
+    virtual bool onFishingBegin(Koga::CharacterEvent* pMsg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
 
-    
+
     // ptmf
     bool state_0_Init();
     bool state_0_Behavior();

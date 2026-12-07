@@ -7,8 +7,8 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[0x1] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&SaEnCandle::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&SaEnCandle::state_0_Init,
         (EnemyStrategyStateFn)&SaEnCandle::state_0_Behavior
     },
 };
@@ -31,5 +31,5 @@ void SaEnCandle::doBehaviorInit() {
 }
 bool SaEnCandle::state_0_Init() { return true; }
 bool SaEnCandle::state_0_Behavior() { return true; }
-bool SaEnCandle::onCaptureBegin(Koga::CharacterEvent* msg) { return true; }
-bool SaEnCandle::onCaptureEnd(Koga::CharacterEvent* msg) { return true; }
+bool SaEnCandle::onCaptureBegin(Koga::CharacterEvent* pMsg) { return true; }
+bool SaEnCandle::onCaptureEnd(Koga::CharacterEvent* pMsg) { return true; }

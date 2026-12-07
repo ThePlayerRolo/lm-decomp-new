@@ -6,15 +6,15 @@ dummy_float_data();
 enemies_float_data();
 
 static EnemyStrategyState enemiesStates[2] = {
-    { 
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnZakoBase::state_0_Init, 
+    {
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnZakoBase::state_0_Init,
         (EnemyStrategyStateFn)&AEnZakoBase::state_0_Behavior
     },
 
-    { 
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnZakoBase::state_1_Init, 
+    {
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnZakoBase::state_1_Init,
         (EnemyStrategyStateFn)&AEnZakoBase::state_1_Behavior
     },
 };
@@ -41,7 +41,7 @@ void AEnZakoBase::doBehaviorInit() {
 
     if (state != nullptr) {
         (this->*state->mBehaviorInitFunc)();
-    }  
+    }
 }
 
 bool AEnZakoBase::vt_14() {
@@ -73,23 +73,23 @@ void AEnZakoBase::vt_08() {
 }
 
 // From Koga::CharacterEventObserver
-bool AEnZakoBase::onPlayerLeftRoom(Koga::CharacterEvent* msg){
+bool AEnZakoBase::onPlayerLeftRoom(Koga::CharacterEvent* pMsg){
     return true;
 }
 
-bool AEnZakoBase::onCollideWithPlayer(Koga::CharacterEvent* msg){
+bool AEnZakoBase::onCollideWithPlayer(Koga::CharacterEvent* pMsg){
     return true;
 }
 
-bool AEnZakoBase::onSprayedWithWater(Koga::CharacterEvent* msg){
+bool AEnZakoBase::onSprayedWithWater(Koga::CharacterEvent* pMsg){
     return true;
 }
 
-bool AEnZakoBase::onSprayedWithFire(Koga::CharacterEvent* msg){
+bool AEnZakoBase::onSprayedWithFire(Koga::CharacterEvent* pMsg){
     return true;
 }
 
-bool AEnZakoBase::onSprayedWithIce(Koga::CharacterEvent* msg){
+bool AEnZakoBase::onSprayedWithIce(Koga::CharacterEvent* pMsg){
     return true;
 }
 

@@ -6,7 +6,7 @@
 
 template <typename T> class TParamT : public TBaseParam {
 public:
-	TParamT(TParams* params, T defaultValue, const char* paramName, u16 code)
+	TParamT(TParams* params, const char* paramName, u16 code, T defaultValue)
 	    : TBaseParam(params, paramName, code)
 	    , value(defaultValue)
 	{
@@ -33,6 +33,6 @@ public:
 */
 
 #define PARAM_INIT(member, defaultValue)                                       \
-	member(&mParams, defaultValue, #member, member.calcKeyCode(#member))
+	member(this, #member, member.calcKeyCode(#member), defaultValue)
 
 #endif

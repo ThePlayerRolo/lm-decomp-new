@@ -10,28 +10,28 @@ static char lbl_804D41C0[] = "ENDING";
 
 static EnemyStrategyState enemiesStates[4] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnKiSentak::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnKiSentak::state_0_Init,
         (EnemyStrategyStateFn)&AEnKiSentak::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnKiSentak::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnKiSentak::state_1_Init,
         (EnemyStrategyStateFn)&AEnKiSentak::state_1_Behavior
     },
 
-    
+
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnKiSentak::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnKiSentak::state_2_Init,
         (EnemyStrategyStateFn)&AEnKiSentak::state_2_Behavior
     },
 
-    
+
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnKiSentak::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnKiSentak::state_3_Init,
         (EnemyStrategyStateFn)&AEnKiSentak::state_3_Behavior
     },
 };
@@ -60,7 +60,7 @@ void AEnKiSentak::doBehaviorInit() {
 
     if (state != nullptr) {
         (this->*state->mBehaviorInitFunc)();
-    }    
+    }
 }
 
 
@@ -100,7 +100,7 @@ bool AEnKiSentak::state_3_Behavior() {
     return true;
 }
 
-bool AEnKiSentak::vt_48(Koga::CharacterEvent* msg) {
+bool AEnKiSentak::vt_48(Koga::CharacterEvent* pMsg) {
     return true;
 }
 

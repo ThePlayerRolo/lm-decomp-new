@@ -13,16 +13,16 @@ public:
     virtual void doBehaviorInit();
 
     // From EnemyTypicalStrategy -> Koga::CharacterEventObserver
-    virtual bool onEnteredFlashlightBeam(Koga::CharacterEvent* msg);
-    virtual bool onCaptureBegin(Koga::CharacterEvent* msg);
-    virtual bool vt_18(Koga::CharacterEvent* msg);
-    virtual bool onCollideWithPlayer(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithFire(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithIce(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithWater(Koga::CharacterEvent* msg);
-    virtual bool onFishingBegin(Koga::CharacterEvent* msg);
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
-    virtual bool onPlayerEnteredRoom(Koga::CharacterEvent* msg);
+    virtual bool onEnteredFlashlightBeam(Koga::CharacterEvent* pMsg);
+    virtual bool onCaptureBegin(Koga::CharacterEvent* pMsg);
+    virtual bool vt_18(Koga::CharacterEvent* pMsg);
+    virtual bool onCollideWithPlayer(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithFire(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithIce(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithWater(Koga::CharacterEvent* pMsg);
+    virtual bool onFishingBegin(Koga::CharacterEvent* pMsg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
+    virtual bool onPlayerEnteredRoom(Koga::CharacterEvent* pMsg);
 
     // From this class
     virtual bool EnGhostA_fn_800C8F88();

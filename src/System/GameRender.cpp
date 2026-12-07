@@ -1,7 +1,7 @@
 #include <dolphin/gx/GXCull.h>
 
 #include "System/GameRender.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/Memory.hpp"
 
@@ -35,10 +35,10 @@ void setViewPortCount(s32 count) {
 }
 
 void setViewPortScissor(u32 x, u32 y, u32 w, u32 h) {
-    lbl_803A3820.mViewport.x1 = x;
-    lbl_803A3820.mViewport.y1 = y;
-    lbl_803A3820.mViewport.x2 = w;
-    lbl_803A3820.mViewport.y2 = h;
+    gCamera.mViewportX = x;
+    gCamera.mViewportY = y;
+    gCamera.mViewportWidth = w;
+    gCamera.mViewportHeight = h;
     setViewportJitter(x, y, w, h, 0.0f, 1.0f);
     GXSetScissor(x, y, w, h);
 }

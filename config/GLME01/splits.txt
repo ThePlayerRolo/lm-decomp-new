@@ -64,7 +64,7 @@ System/ScreenTransitionCtrl.cpp:
 	.sbss       start:0x804D8070 end:0x804D8078
 	.sdata2     start:0x804D98A0 end:0x804D98A8
 
-System/80008418.cpp:
+System/Camera.cpp:
 	.text       start:0x80008418 end:0x80009540
 	.ctors      start:0x8020BAC8 end:0x8020BACC
 	.bss        start:0x803A3820 end:0x803A3A80
@@ -188,9 +188,6 @@ System/Scenes/ScreenTransition.cpp:
 	.bss        start:0x803CE0D0 end:0x803CE278
 	.sdata      start:0x804D0488 end:0x804D04A8
 
-Unsorted/aramStaticData.cpp:
-	.bss        start:0x803D34C8 end:0x803D3540
-
 System/Scenes/TitleScreenPane.cpp:
 	.text       start:0x8003A430 end:0x8003AF2C
 	.ctors      start:0x8020BAEC end:0x8020BAF0
@@ -210,6 +207,11 @@ Unsorted/8006385C.cpp:
 
 Unsorted/InGameFlagsUtil.cpp:
 	.text       start:0x80065FA4 end:0x80066D74
+
+System/GameArchives.cpp:
+	.text       start:0x80066DB8 end:0x80066FBC
+	.bss        start:0x803D34C8 end:0x803D3540
+	.sbss       start:0x804D8738 end:0x804D8740
 
 Unsorted/MoveObj.cpp:
 	.text       start:0x800677D0 end:0x80068DC8
@@ -232,6 +234,10 @@ Unsorted/SimpleDraw.cpp:
 	.text       start:0x80093C5C end:0x80094F94
 	.rodata     start:0x8020C420 end:0x8020C430
 	.sdata2     start:0x804DAEF0 end:0x804DAF08
+
+Unsorted/PlayerInteraction.cpp:
+	.text       start:0x800AD19C end:0x800AD5AC
+	.sdata2     start:0x804DB4F8 end:0x804DB508
 
 Koga/GameModeUtil.cpp:
 	.text       start:0x800B9D1C end:0x800B9F7C
@@ -332,6 +338,7 @@ Sato/EnItems.cpp:
 	.text       start:0x800CF908 end:0x800D321C
 	.ctors      start:0x8020BBDC end:0x8020BBE0
 	.data       start:0x8035D388 end:0x8035E318
+	.bss        start:0x803D6620 end:0x803D66A0
 	.sdata      start:0x804D33C8 end:0x804D34B8
 	.sdata2     start:0x804DB848 end:0x804DB890
 

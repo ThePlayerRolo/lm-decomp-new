@@ -9,7 +9,7 @@
 #include "System/ResetGX.hpp"
 #include "System/MathUtils.hpp"
 #include "System/DisplayUtil.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 
 
 GXColor sReset = {0, 0, 0, 0};
@@ -21,7 +21,7 @@ void resetGXState() {
     GXSetScissor(0, 0, 640, 480);
     GXSetCurrentMtx(0);
     GXSetCullMode(GX_CULL_BACK);
-    GXLoadPosMtxImm(lbl_803A3820._18C, 0);
+    GXLoadPosMtxImm(gCamera._18C, 0);
 
     GXLoadPosMtxImm(sDefaultMtx, 3);
     GXLoadPosMtxImm(sDefaultMtx, 6);
@@ -33,7 +33,7 @@ void resetGXState() {
     GXLoadPosMtxImm(sDefaultMtx, 24);
     GXLoadPosMtxImm(sDefaultMtx, 27);
 
-    GXLoadNrmMtxImm(lbl_803A3820._18C, 0);
+    GXLoadNrmMtxImm(gCamera._18C, 0);
     GXLoadNrmMtxImm(sDefaultMtx, 3);
     GXLoadNrmMtxImm(sDefaultMtx, 6);
     GXLoadNrmMtxImm(sDefaultMtx, 9);
@@ -94,7 +94,7 @@ void resetGXState() {
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
     GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
-    
+
     GXSetTevKColor(GX_KCOLOR0, sWhite);
     GXSetTevKAlphaSel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
     GXSetTevKAlphaSel(GX_TEVSTAGE1, GX_TEV_KASEL_K0_A);

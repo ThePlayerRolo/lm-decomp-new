@@ -53,7 +53,7 @@ namespace TitleScene {
 
         freeMem(newMem);
         setLuigiAppearPoint(0);
-        fn_80188760(TITLE_SCENE_UNK1, nullptr);
+        fn_80188760(TITLE_SCENE_BGM, nullptr);
         lbl_804D8134 = 1800;
         if (lbl_804D8130 != 0) {
             lbl_804D8130 = 2;
@@ -66,7 +66,7 @@ namespace TitleScene {
                 break;
             default:
                 fn_8003ADE0(1);
-                break;            
+                break;
         }
 
         setCurHeapGroupId(0x1A);

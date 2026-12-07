@@ -1,5 +1,5 @@
 #include "Koga/SimpleModeler.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "Unsorted/SimpleDraw.hpp"
 
 dummy_float_data()
@@ -17,7 +17,7 @@ namespace Koga {
         MTXScale(scale, width, height / 2.0f, width);
         MTXRotRad(rotation, 'x', DEG_TO_RAD(90.0f));
 
-        PSMTXConcat(lbl_803A3820._18C, translation, objectMtx);
+        PSMTXConcat(gCamera._18C, translation, objectMtx);
         PSMTXConcat(objectMtx, scale, objectMtx);
         PSMTXConcat(objectMtx, rotation, objectMtx);
         GXLoadPosMtxImm(objectMtx, 0);

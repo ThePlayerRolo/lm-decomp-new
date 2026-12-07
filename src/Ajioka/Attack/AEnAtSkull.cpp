@@ -6,38 +6,38 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[6] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnAtSkull::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnAtSkull::state_0_Init,
         (EnemyStrategyStateFn)&AEnAtSkull::state_0_Behavior
     },
 
     {
-        STRAT_STATE_1, 
-        (EnemyStrategyStateFn)&AEnAtSkull::state_1_Init, 
+        STRAT_STATE_1,
+        (EnemyStrategyStateFn)&AEnAtSkull::state_1_Init,
         (EnemyStrategyStateFn)&AEnAtSkull::state_1_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnAtSkull::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnAtSkull::state_2_Init,
         (EnemyStrategyStateFn)&AEnAtSkull::state_2_Behavior
     },
 
     {
-        STRAT_STATE_102, 
-        (EnemyStrategyStateFn)&AEnAtSkull::state_0x102_Init, 
+        STRAT_STATE_102,
+        (EnemyStrategyStateFn)&AEnAtSkull::state_0x102_Init,
         (EnemyStrategyStateFn)&AEnAtSkull::state_0x102_Behavior
     },
 
     {
-        STRAT_STATE_100, 
-        (EnemyStrategyStateFn)&AEnAtSkull::state_0x100_Init, 
+        STRAT_STATE_100,
+        (EnemyStrategyStateFn)&AEnAtSkull::state_0x100_Init,
         (EnemyStrategyStateFn)&AEnAtSkull::state_0x100_Behavior
     },
 
     {
-        STRAT_STATE_101, 
-        (EnemyStrategyStateFn)&AEnAtSkull::state_0x101_Init, 
+        STRAT_STATE_101,
+        (EnemyStrategyStateFn)&AEnAtSkull::state_0x101_Init,
         (EnemyStrategyStateFn)&AEnAtSkull::state_0x101_Behavior
     },
 };
@@ -127,29 +127,29 @@ bool AEnAtSkull::state_0x101_Behavior() {
 
 // From EnAttackBase -> Koga::CharacterEventObserver
 
-bool AEnAtSkull::onCollideWithPlayer(Koga::CharacterEvent* msg) {
+bool AEnAtSkull::onCollideWithPlayer(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnAtSkull::onSprayedWithWater(Koga::CharacterEvent* msg) {
+bool AEnAtSkull::onSprayedWithWater(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnAtSkull::onSprayedWithFire(Koga::CharacterEvent* msg) {
+bool AEnAtSkull::onSprayedWithFire(Koga::CharacterEvent* pMsg) {
     return false;
 }
-bool AEnAtSkull::onSprayedWithIce(Koga::CharacterEvent* msg) {
-    return false;
-}
-
-
-bool AEnAtSkull::vt_18(Koga::CharacterEvent* msg) {
+bool AEnAtSkull::onSprayedWithIce(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnAtSkull::onFishingBegin(Koga::CharacterEvent* msg) {
+
+bool AEnAtSkull::vt_18(Koga::CharacterEvent* pMsg) {
     return false;
 }
-bool AEnAtSkull::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+
+bool AEnAtSkull::onFishingBegin(Koga::CharacterEvent* pMsg) {
+    return false;
+}
+bool AEnAtSkull::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     return false;
 }

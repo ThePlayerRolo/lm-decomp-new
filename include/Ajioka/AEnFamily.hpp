@@ -9,19 +9,19 @@ class AEnFamily : public EnemyStrategy, public Koga::CharacterEventObserver {
 public:
     AEnFamily();
     virtual ~AEnFamily();
-    
+
     // From EnemyStrategy
     virtual bool vt_14();
     virtual void doBehavior();
     virtual void doBehaviorInit();
 
     // From Koga::CharacterEventObserver
-    virtual bool onCollideWithPlayer(Koga::CharacterEvent* msg);
-    virtual bool vt_18(Koga::CharacterEvent* msg);
-    virtual bool onEnteredFlashlightBeam(Koga::CharacterEvent* msg);
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
-    virtual bool onFishingBegin(Koga::CharacterEvent* msg);
-    virtual bool onCaptureBegin(Koga::CharacterEvent* msg);
+    virtual bool onCollideWithPlayer(Koga::CharacterEvent* pMsg);
+    virtual bool vt_18(Koga::CharacterEvent* pMsg);
+    virtual bool onEnteredFlashlightBeam(Koga::CharacterEvent* pMsg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
+    virtual bool onFishingBegin(Koga::CharacterEvent* pMsg);
+    virtual bool onCaptureBegin(Koga::CharacterEvent* pMsg);
 
     // ptmf
     bool state_0_Init();

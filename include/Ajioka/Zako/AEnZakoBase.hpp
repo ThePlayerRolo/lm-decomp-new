@@ -8,7 +8,7 @@
 // int a[] = {0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0, 0};
 
 class AEnZakoBase: public SaEnZakoUtility, public EnemyStrategy, public Koga::CharacterEventObserver {
-public:    
+public:
     AEnZakoBase();
     virtual void vt_08(); // inherits from SaEnZakoUtility
     virtual ~AEnZakoBase() { }
@@ -20,11 +20,11 @@ public:
     virtual void init();
 
     // From Koga::CharacterEventObserver
-    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* msg);
-    virtual bool onCollideWithPlayer(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithWater(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithFire(Koga::CharacterEvent* msg);
-    virtual bool onSprayedWithIce(Koga::CharacterEvent* msg);
+    virtual bool onPlayerLeftRoom(Koga::CharacterEvent* pMsg);
+    virtual bool onCollideWithPlayer(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithWater(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithFire(Koga::CharacterEvent* pMsg);
+    virtual bool onSprayedWithIce(Koga::CharacterEvent* pMsg);
 
     // From this class, args/return types not provided
     virtual void AEnZakoBase_fn_800F5F4C();
@@ -37,7 +37,7 @@ public:
 
     bool state_0_Init();
     bool state_0_Behavior();
-    
+
     bool state_1_Init();
     bool state_1_Behavior();
 };

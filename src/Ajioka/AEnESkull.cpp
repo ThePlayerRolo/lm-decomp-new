@@ -6,20 +6,20 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[2] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnESkull::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnESkull::state_0_Init,
         (EnemyStrategyStateFn)&AEnESkull::state_0_Behavior
     },
 
     {
-        STRAT_STATE_A, 
-        (EnemyStrategyStateFn)&AEnESkull::state_0xA_Init, 
+        STRAT_STATE_A,
+        (EnemyStrategyStateFn)&AEnESkull::state_0xA_Init,
         (EnemyStrategyStateFn)&AEnESkull::state_0xA_Behavior
     },
 };
 
 AEnESkull::AEnESkull() {
-    
+
 }
 
 void AEnESkull::doBehavior() {
@@ -55,11 +55,11 @@ bool AEnESkull::state_0xA_Behavior() {
 }
 
 
-bool AEnESkull::onCaptureBegin(Koga::CharacterEvent* msg) {
+bool AEnESkull::onCaptureBegin(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
-bool AEnESkull::onCaptureEnd(Koga::CharacterEvent* msg) {
+bool AEnESkull::onCaptureEnd(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
@@ -68,5 +68,5 @@ void AEnESkull::EnGhostA_fn_800C8ECC() {
 }
 
 AEnESkull::~AEnESkull() {
-    
+
 }

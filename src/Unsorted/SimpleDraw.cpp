@@ -1,7 +1,7 @@
 #include "Unsorted/SimpleDraw.hpp"
-#include "System/80008418.hpp"
+#include "System/Camera.hpp"
 #include "System/8000A0D0.hpp"
-
+#include <types.h>
 
 void fn_8005A550();  // some function related to initing gx settings
 void fn_800952D8(Mtx mtx, Quaternion* rQuat);
@@ -36,7 +36,7 @@ void setSimpleTevSettings(GXColor tevColor, bool param_2) {
 
 void drawSimpleLine(const Vec& rPoint1, const Vec& rPoint2, u8 lineWidth, GXColor color) {
     setSimpleTevSettings(color, true);
-    GXLoadPosMtxImm(lbl_803A3820._18C, 3);
+    GXLoadPosMtxImm(gCamera._18C, 3);
     GXSetCurrentMtx(3);
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
@@ -56,7 +56,7 @@ void drawSimpleSphere(f32 size, const Vec& rTranslation, GXColor color, u32 dept
     sphereMtx[0][3] = rTranslation.x;
     sphereMtx[1][3] = rTranslation.y;
     sphereMtx[2][3] = rTranslation.z;
-    PSMTXConcat(lbl_803A3820._18C, sphereMtx, sphereMtx);
+    PSMTXConcat(gCamera._18C, sphereMtx, sphereMtx);
     GXLoadPosMtxImm(sphereMtx, 3);
     GXSetCurrentMtx(3);
     setSimpleTevSettings(color, true);
@@ -84,7 +84,7 @@ void drawSimpleCube(Mtx objectMtx, GXColor rColor) {
     Mtx cubeMtx;
     PSMTXCopy(objectMtx, cubeMtx);
     fn_800966E4(cubeMtx, 0.86602539f);
-    PSMTXConcat(lbl_803A3820._18C, cubeMtx, cubeMtx);
+    PSMTXConcat(gCamera._18C, cubeMtx, cubeMtx);
     fn_8005A550();
     GXLoadPosMtxImm(cubeMtx, 3);
     GXSetCurrentMtx(3);
@@ -95,7 +95,7 @@ void drawSimpleCube(Mtx objectMtx, GXColor rColor) {
 void drawSimpleCylinder(const Vec& rTrans, f32 width, f32 height, GXColor color) {
     Mtx cylinderMtx;
     fn_8000A40C(width, width, height / 2.0f, rTrans.x, rTrans.y + height / 2.0f, rTrans.z, cylinderMtx, 0x4000, 0, 0);
-    PSMTXConcat(lbl_803A3820._18C, cylinderMtx, cylinderMtx);
+    PSMTXConcat(gCamera._18C, cylinderMtx, cylinderMtx);
     fn_8005A550();
     GXLoadPosMtxImm(cylinderMtx, 3);
     GXSetCurrentMtx(3);
@@ -151,7 +151,7 @@ void drawSimpleDebugAxes(f32 distance, Mtx mtx) {
     PSVECScale(&xPosition, &xPosition, distance);
     PSVECAdd(&center, &xPosition, &xPosition);
     setSimpleTevSettings(red, true);
-    GXLoadPosMtxImm(lbl_803A3820._18C, 3);
+    GXLoadPosMtxImm(gCamera._18C, 3);
     GXSetCurrentMtx(3);
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
@@ -166,7 +166,7 @@ void drawSimpleDebugAxes(f32 distance, Mtx mtx) {
     PSVECScale(&yPosition, &yPosition, distance);
     PSVECAdd(&center, &yPosition, &yPosition);
     setSimpleTevSettings(green, true);
-    GXLoadPosMtxImm(lbl_803A3820._18C, 3);
+    GXLoadPosMtxImm(gCamera._18C, 3);
     GXSetCurrentMtx(3);
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
@@ -181,7 +181,7 @@ void drawSimpleDebugAxes(f32 distance, Mtx mtx) {
     PSVECScale(&zPosition, &zPosition, distance);
     PSVECAdd(&center, &zPosition, &zPosition);
     setSimpleTevSettings(blue, true);
-    GXLoadPosMtxImm(lbl_803A3820._18C, 3);
+    GXLoadPosMtxImm(gCamera._18C, 3);
     GXSetCurrentMtx(3);
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);

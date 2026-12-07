@@ -15,13 +15,13 @@ public:
     virtual void doBehavior();
     virtual void doBehaviorInit();
 
-    
-    // From EnemyTypicalStrategy -> Koga::CharacterEventObserver
-    virtual bool onCollideWithPlayer(CharacterEvent* msg);
-    virtual bool onCaptureEnd(Koga::CharacterEvent* msg);
-    virtual bool onCaptureBegin(Koga::CharacterEvent* msg);
 
-    // From SaEnTelesaBase -> SaEnZakoUtility 
+    // From EnemyTypicalStrategy -> Koga::CharacterEventObserver
+    virtual bool onCollideWithPlayer(CharacterEvent* pMsg);
+    virtual bool onCaptureEnd(Koga::CharacterEvent* pMsg);
+    virtual bool onCaptureBegin(Koga::CharacterEvent* pMsg);
+
+    // From SaEnTelesaBase -> SaEnZakoUtility
     virtual void vt_08();
 
     // From SaEnTelesaBase

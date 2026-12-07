@@ -173,14 +173,14 @@ void JmpMessageSender::fn_800EB634(Koga::ToolData* pData, s32 param_2, bool para
             if (appearFlagNo == 0) {
                 appearFlagVal = true;
             } else {
-                appearFlagVal = getFlagValue(static_cast<u8>(appearFlagNo));
+                appearFlagVal = EventScript::getFlagValue(static_cast<u8>(appearFlagNo));
             }
 
             // If Event should never appear
             if (disappearFlagNo == 0) {
                 disappearFlagVal = false;
             } else {
-                disappearFlagVal = getFlagValue(static_cast<u8>(disappearFlagNo));
+                disappearFlagVal = EventScript::getFlagValue(static_cast<u8>(disappearFlagNo));
             }
 
 

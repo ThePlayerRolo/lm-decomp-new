@@ -5,32 +5,32 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[5] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnBeam2::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnBeam2::state_0_Init,
         (EnemyStrategyStateFn)&AEnBeam2::state_0_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnBeam2::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnBeam2::state_2_Init,
         (EnemyStrategyStateFn)&AEnBeam2::state_2_Behavior
     },
 
     {
-        STRAT_STATE_3, 
-        (EnemyStrategyStateFn)&AEnBeam2::state_3_Init, 
+        STRAT_STATE_3,
+        (EnemyStrategyStateFn)&AEnBeam2::state_3_Init,
         (EnemyStrategyStateFn)&AEnBeam2::state_3_Behavior
     },
 
     {
-        STRAT_STATE_4, 
-        (EnemyStrategyStateFn)&AEnBeam2::state_4_Init, 
+        STRAT_STATE_4,
+        (EnemyStrategyStateFn)&AEnBeam2::state_4_Init,
         (EnemyStrategyStateFn)&AEnBeam2::state_4_Behavior
     },
 
     {
-        STRAT_STATE_5, 
-        (EnemyStrategyStateFn)&AEnBeam2::state_5_Init, 
+        STRAT_STATE_5,
+        (EnemyStrategyStateFn)&AEnBeam2::state_5_Init,
         (EnemyStrategyStateFn)&AEnBeam2::state_5_Behavior
     },
 };
@@ -48,7 +48,7 @@ void AEnBeam2::doBehaviorInit() {
 
     if (state != nullptr) {
         (this->*state->mBehaviorInitFunc)();
-    }    
+    }
 }
 
 // PTMF EnemyStrategy
@@ -93,7 +93,7 @@ bool AEnBeam2::state_5_Behavior() {
 }
 
 // From Koga::CharacterEventObserver
-bool AEnBeam2::onPlayerLeftRoom(Koga::CharacterEvent* msg) {
+bool AEnBeam2::onPlayerLeftRoom(Koga::CharacterEvent* pMsg) {
     return true;
 }
 
@@ -118,5 +118,5 @@ void AEnBeam2::AEnBeamBase_fn_800F700C() {
 
 }
 AEnBeam2::~AEnBeam2() {
-    
+
 }

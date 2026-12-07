@@ -31,28 +31,28 @@ namespace SelectScene {
     void fn_8000B910() {
         // Disables Luigi Meeting E. Gadd, Event01; Enables Toad Cutscene, Event16; 
         // Enables Foyer Chandelier fall behaviour; Removes Parlor Cutscene models.
-        setFlagOn(1);
+        EventScript::setFlagOn(1);
 
         // Disables the Parlor Door Ghost Laughter SE
-        setFlagOn(3);
+        EventScript::setFlagOn(3);
 
         // Disables the Foyer Gold Ghost event, Event07; Enables Luigi Model in Event01
-        setFlagOn(4);
+        EventScript::setFlagOn(4);
 
         // Allows the Hidden Mansion option to appear in Event08, E. Gadds Lab Event.
-        setFlagOn(5);
+        EventScript::setFlagOn(5);
 
         // Turned on in Event08 to load event10, first time in training room vs Event09, 
         //      repeat trips to training room.
-        setFlagOn(6);
+        EventScript::setFlagOn(6);
 
         // Turned in Event08 to stop E. Gadd from lecturing Luigi again.
         // Using this flag, the cutscene loading into the mansion is changed to E. Gadd waving.
-        setFlagOn(7);
+        EventScript::setFlagOn(7);
 
         // Turns on the flag that normall is turned on when tapping on the Angel Statues
         //  In the gallery, which woudl otherwise prevent event28 from progressing.
-        setFlagOn(17);
+        EventScript::setFlagOn(17);
 
         void* temp = fn_800739A4(0);
         //Something like: temp[0x16A] = temp[0x16A] | 2; 
@@ -60,7 +60,7 @@ namespace SelectScene {
 
     void init() {
         lbl_804D80C0 = 0;
-        fn_80066B9C();
+        EventScript::fn_80066B9C();
         fn_800739A4(0);
         fn_800735FC();
         fn_800379F4(&lbl_803CDEB0);

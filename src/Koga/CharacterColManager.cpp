@@ -49,7 +49,7 @@ void CharacterColElement::init(s32 param_1) {
 
 CharacterColManager::CharacterColManager() {
     _4 = nullptr;
-    _4 = new CharacterColElement[381];
+    _4 = new CharacterColElement[ACTOR_COUNT];
 
     for (CharacterColElement* currElm = begin(); currElm != end(); currElm++) {
         currElm->init(currElm - begin()); // Some sort of index management here, idk its gross

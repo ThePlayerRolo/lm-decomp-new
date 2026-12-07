@@ -5,14 +5,14 @@ enemies_float_data()
 
 static EnemyStrategyState enemiesStates[2] = {
     {
-        STRAT_STATE_0, 
-        (EnemyStrategyStateFn)&AEnNoMove2::state_0_Init, 
+        STRAT_STATE_0,
+        (EnemyStrategyStateFn)&AEnNoMove2::state_0_Init,
         (EnemyStrategyStateFn)&AEnNoMove2::state_0_Behavior
     },
 
     {
-        STRAT_STATE_2, 
-        (EnemyStrategyStateFn)&AEnNoMove2::state_2_Init, 
+        STRAT_STATE_2,
+        (EnemyStrategyStateFn)&AEnNoMove2::state_2_Init,
         (EnemyStrategyStateFn)&AEnNoMove2::state_2_Behavior
     },
 };
@@ -47,19 +47,19 @@ bool AEnNoMove2::state_2_Behavior() {
     return false;
 }
 
-bool AEnNoMove2::onSprayedWithWater(Koga::CharacterEvent* msg) {
+bool AEnNoMove2::onSprayedWithWater(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnNoMove2::onSprayedWithFire(Koga::CharacterEvent* msg) {
+bool AEnNoMove2::onSprayedWithFire(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
-bool AEnNoMove2::onSprayedWithIce(Koga::CharacterEvent* msg) {
+bool AEnNoMove2::onSprayedWithIce(Koga::CharacterEvent* pMsg) {
     return false;
 }
 
 
 AEnNoMove2::~AEnNoMove2() {
-    
+
 }
