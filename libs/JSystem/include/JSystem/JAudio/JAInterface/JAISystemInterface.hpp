@@ -8,7 +8,6 @@ struct seqp_;
 class JAISound;
 class JAISeqParameter;
 
-// TODO: The 17 sized arrays are required for matching. Does it mean something else?
 struct JAIPlayerParameter {
 	/* 0x0 */ seqp_* mTrack;
 	union {
@@ -21,7 +20,9 @@ struct JAIPlayerParameter {
 };
 
 struct JAISeqUpdateData {
-    /* 0x00 */ u8 _0[0x4];
+    /* 0x00 */ u8 _0[0x2];
+    /* 0x02 */ u8 mPrepareFlag;
+    /* 0x03 */ u8 _3;
     /* 0x04 */ u32 mTrackInitFlags;
     /* 0x08 */ u32 _8;
     /* 0x0C */ f32 mSeqVolume;

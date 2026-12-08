@@ -4,7 +4,10 @@
 #include <types.h>
 
 namespace JAIGlobalParameter {
-    s32 seqTrackMax;
+    extern s32 seqTrackMax;
+    extern u16 seDefaultFx;
+    extern u16 seDistanceFxParameter;
+    extern f32 distanceMax;
 }
 
 #endif

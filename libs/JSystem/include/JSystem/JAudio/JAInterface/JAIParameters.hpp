@@ -3,7 +3,9 @@
 
 #include <types.h>
 
+class JAISound;
 struct JAISeqUpdateData;
+struct JAIStreamUpdateParameter;
 
 struct JAIMoveParaSet {
 	/* 0x0 */ f32 mTargetValue;
@@ -20,7 +22,15 @@ public:
 };
 
 struct JAISeParameter {
-	// ...
+	/* 0x000 */ u16 mPortData[16];
+	/* 0x020 */ u16 mPortUpdate;
+	/* 0x022 */ char _22[0x124 - 0x22];
+	/* 0x124 */ JAIMoveParaSet mVolume[8];
+	/* 0x1A4 */ JAIMoveParaSet mPan[8];
+	/* 0x224 */ JAIMoveParaSet mPitch[8];
+	/* 0x2A4 */ JAIMoveParaSet mFxmix[8];
+	/* 0x324 */ JAIMoveParaSet mFir[8];
+	/* 0x3A4 */ JAIMoveParaSet mDolby[8];
 };
 
 struct JAISeqParameter {
@@ -37,7 +47,12 @@ struct JAISeqParameter {
 	/* 0xB54 */ JAIMoveParaSet mTrackPitch[32];
 	/* 0xD54 */ JAIMoveParaSet mTrackFxmix[32];
 	/* 0xF54 */ JAIMoveParaSet mTrackDolby[32];
-    /* 0x1154 */ u8 _1154[0x175C - 0x1154];
+	/* 0x1154 */ JAIMoveParaSet mTrackFir[32];
+	/* 0x1354 */ u16 mTrackPortData[32][16];
+	/* 0x1754 */ u8 mAutoHeapPosition;
+	/* 0x1755 */ u8 mPauseMode;
+	/* 0x1756 */ s16 _1756;
+	/* 0x1758 */ u32 mWaitSceneSet;
     /* 0x175C */ u32 mPortUpdate;
 	/* 0x1760 */ u32 mVolumeUpdate;
 	/* 0x1764 */ u32 mPanUpdate;
@@ -57,7 +72,26 @@ struct JAISeqParameter {
 };
 
 struct JAIStreamParameter {
-	// ...
+	/* 0x000 */ u8 mPauseMode;
+	/* 0x004 */ u32 mStreamMode;
+	/* 0x008 */ u32 mVolumeUpdate;
+	/* 0x00C */ u32 mPitchUpdate;
+	/* 0x010 */ JAIMoveParaSet mVolume[20];
+	/* 0x150 */ JAIMoveParaSet mPitch[20];
+	/* 0x290 */ JAIStreamUpdateParameter* mUpdateData;
+	/* 0x294 */ JAIStreamParameter* mPrev;
+	/* 0x298 */ JAIStreamParameter* mNext;
+};
+
+// fabricated
+struct JAIStreamUpdateParameter {
+	/* 0x00 */ u8 _0;
+	/* 0x01 */ u8 _1;
+	/* 0x02 */ bool mPrepareFlag;
+	/* 0x04 */ f32 mVolume;
+	/* 0x08 */ f32 mPitch;
+	/* 0x0C */ u32 mActiveTrackFlag;
+	/* 0x10 */ JAISound* mSound;
 };
 
 #endif
