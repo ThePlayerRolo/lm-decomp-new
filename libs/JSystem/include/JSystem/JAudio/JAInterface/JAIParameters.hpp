@@ -31,6 +31,14 @@ struct JAISeParameter {
 	/* 0x2A4 */ JAIMoveParaSet mFxmix[8];
 	/* 0x324 */ JAIMoveParaSet mFir[8];
 	/* 0x3A4 */ JAIMoveParaSet mDolby[8];
+	/* 0x424 */ f32* mVolumePointer;
+	/* 0x428 */ f32* mPanPointer;
+	/* 0x42C */ f32* mPitchPointer;
+	/* 0x430 */ f32* mFxmixPointer;
+	/* 0x434 */ f32* mFirPointer;
+	/* 0x438 */ f32* mDolbyPointer;
+	/* 0x43C */ JAISeParameter* mPrev;
+	/* 0x440 */ JAISeParameter* mNext;
 };
 
 struct JAISeqParameter {
@@ -69,6 +77,8 @@ struct JAISeqParameter {
     /* 0x1790 */ u8 mTrackInterruptSwitch[32];
     /* 0x17B0 */ MuteBit mMuteBits[32];
     /* 0x17D0 */ JAISeqUpdateData* mUpdateData;
+	/* 0x17D4 */ JAISeqParameter* mPrev;
+	/* 0x17D8 */ JAISeqParameter* mNext;
 };
 
 struct JAIStreamParameter {
@@ -83,11 +93,11 @@ struct JAIStreamParameter {
 	/* 0x298 */ JAIStreamParameter* mNext;
 };
 
-// fabricated
+// No official symbols from other games mention this, but its structure is required for matching
 struct JAIStreamUpdateParameter {
 	/* 0x00 */ u8 _0;
 	/* 0x01 */ u8 _1;
-	/* 0x02 */ bool mPrepareFlag;
+	/* 0x02 */ u8 mPrepareFlag;
 	/* 0x04 */ f32 mVolume;
 	/* 0x08 */ f32 mPitch;
 	/* 0x0C */ u32 mActiveTrackFlag;

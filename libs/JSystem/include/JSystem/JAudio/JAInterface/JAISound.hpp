@@ -30,13 +30,9 @@ enum JAISoundState {
 	SOUNDSTATE_Stopping = 5,
 };
 
-// TODO: Review this
-struct JAIBasic_Wrapper {
-    /* 0x0 */ JAIBasic* mBasic;
-};
-
 class JAISound {
 public:
+    // No official symbols from other games mention this, but its structure is required for matching
 	struct CameraPositionInfo {
 		/* 0x00 */ Vec mCamSpacePos;
 		/* 0x0C */ Vec mPrevCamSpacePos;
@@ -48,15 +44,18 @@ public:
     BOOL initMoveParameter(JAIMoveParaSet*, f32, u32);
     u32 getSeCategoryNumber();
 
-    void release();
-    void stop(u32 fadeout);
-
     JAISoundTable* getDataInfoHeader();
+    u32 getSwBit();
     u32 checkSwBit(u32);
+    u8 getInfoPriority();
+
+    void release();
+    void start(u32);
+    void stop(u32 fadeout);
 
     void setPrepareFlag(u8 prepareFlag);
 
-    f32 setDistanceVolumeCommon(f32, u32);
+    f32 setDistanceVolumeCommon(f32, u8);
     f32 setDistancePanCommon();
     f32 setPositionDopplarCommon(u32);
 
@@ -113,7 +112,8 @@ public:
     u16 getPortData(u8 param_1);
     f32 getSeqInterVolume(u8 param_1);
     u16 getSeqPortData(u8 param_1);
-
+    u8 getTrackParameterU7(u8 param_1, s8 param_2);
+    f32 getTrackParameterF32(u8 param_1, s8 param_2);
     u16 getTrackPortData(u8 param_1, u8 param_2);
 
     f32 getSeParametermeterF32(u8 param_1, u8 param_2);
@@ -136,22 +136,25 @@ public:
 		setSeInterFxmix(param, fxmix, moveTime, random);
 	}
 
-    inline JAIBasic* getBasic() const { return mBasicWrapper->mBasic; }
-
-    static JAISoundTable* sCurSoundTable;
+    inline JAIBasic* getInterface() const { return *mInterface; }
 public:
 	/* 0x00 */ u8 mTrack;
 	/* 0x01 */ u8 mState;
 	/* 0x02 */ u8 mWaitTimer;
     /* 0x03 */ u8 mRandom;
-    /* 0x04 */ u8 _4[0x8 - 0x4];
+    /* 0x04 */ u8 mCameraIdx;
+    /* 0x05 */ u8 _5[0x8 - 0x5];
     /* 0x08 */ u32 mSoundID;
-    /* 0x0C */ u8 _C[0x18 - 0xC];
+    /* 0x0C */ u32 _C;
+    /* 0x10 */ u32 _10;
+    /* 0x14 */ u32 mActorGroundNumber;
     /* 0x18 */ CameraPositionInfo* mCameraPositionInfo;
     /* 0x1C */ s32 _1C;
-    /* 0x20 */ u8 _20[0x30 - 0x20];
+    /* 0x20 */ u8 _20[0x28 - 0x20];
+    /* 0x28 */ JAISound* mPrevSound;
+    /* 0x2C */ JAISound* mNextSound;
     /* 0x30 */ JAISound** mMainSoundPPointer;
-    /* 0x34 */ JAIBasic_Wrapper* mBasicWrapper;
+    /* 0x34 */ JAIBasic** mInterface;
     /* 0x38 */ void* mCustomParameter;
     /* 0x3C */ void* mInfo;
 };

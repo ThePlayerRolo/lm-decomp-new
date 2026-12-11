@@ -30,7 +30,11 @@ struct JAISeqUpdateData {
     /* 0x14 */ f32 mSeqFxmix;
     /* 0x18 */ f32 mSeqPan;
     /* 0x1C */ f32 mSeqDolby;
-    /* 0x28 */ u8 _28[0x44 - 0x20];
+	/* 0x20 */ f32* mTrackVolume;
+	/* 0x24 */ f32* mTrackPitch;
+	/* 0x28 */ f32* mTrackFxmix;
+	/* 0x3C */ f32* mTrackPan;
+	/* 0x40 */ f32* mTrackDolby;
     /* 0x44 */ JAISound* mSound;
 	/* 0x48 */ JAIPlayerParameter* mTrackCommands;
 };

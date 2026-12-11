@@ -1,7 +1,19 @@
 #ifndef JAIDATA_HPP
 #define JAIDATA_HPP
 
+#include "JSystem/JAudio/JAInterface/JAIEntryStream.hpp"
+#include "JSystem/JAudio/JAInterface/JAIEntrySe.hpp"
+#include "JSystem/JAudio/JAInterface/JAIEntrySequence.hpp"
 #include <types.h>
+
+struct JAISeqParameter;
+struct JAISeParameter;
+struct JAIStreamParameter;
+struct JAIStreamUpdateParameter;
+struct JAISeqUpdateData;
+
+class JAISound;
+class JAIBasic;
 
 enum JAISeSwBit {
 	JAISeSwBit_NoDistanceVolume         = 0x00000002,
@@ -35,7 +47,16 @@ enum JAISeqSwBit {
 	JAISeqSwBit_OuterEnableShift = 8,
 };
 
-// Fabricated ig
+class JAIDummyVec {
+public:
+	/* 0x0 */ JAIDummyVec* mPrev;
+	/* 0x4 */ JAIDummyVec* mNext;
+	/* 0x8 */ JAISound* mSound;
+	/* 0xC */ u32 mLifeTime;
+	/* 0x10 */ char unk10[0xC];
+};
+
+// No official symbols from other games mention this, but its structure is required for matching
 struct JAISoundInfo {
 	/* 0x0 */ u32 mSwBit;
 	/* 0x4 */ u8 mPriority;
@@ -56,15 +77,68 @@ struct JAISoundTable {
 	/* 0x78 */ u8* mData;
 };
 
+struct JAIHeapBlock {
+	/* 0x0 */ u8 mLoadedFlag;
+	/* 0x4 */ void* mPointer;
+	/* 0x8 */ u32 mSeqNumber;
+	/* 0xC */ u32 mLoadOrder;
+	/* 0x10 */ u32 mUseOrder;
+};
+
+class JAILinkBuffer {
+public:
+	/* 0x0 */ JAISound* mFreeHead;
+	/* 0x4 */ JAISound* mUsedHead;
+	/* 0x8 */ JAISound* mStorage;
+};
+
 class JAIData {
 public:
     JAIData();
 
+	void init();
+	void initData();
+	void initLinkBuffer(JAILinkBuffer* linkBuffer, u32 param);
+
+	void initSeqParaLinkBuffer();
+	void initSeqParameter(JAISeqParameter* param);
+	void initSePara(JAISeParameter* param);
+
+	void initStreamParaLinkBuffer();
+	void initStreamParameter(JAIStreamParameter* param);
+
+	void initSeqTrackInfoParameter(u32 param);
 public:
     /* 0x000 */ u8 _0[0xC];
 	/* 0x00C */ JAISoundTable mSeqTable;
 	/* 0x088 */ JAISoundTable mSeTable;
 	/* 0x104 */ JAISoundTable mStreamTable;
+	/* 0x180 */ JAISeqUpdateData* mSeqTrackInfo;
+	/* 0x184 */ JAIStreamUpdateParameter* mStreamUpdate;
+	/* 0x188 */ u8 _188[0x1B0 - 0x188];
+	/* 0x1B0 */ bool mSeparateSoundTables;
+	/* 0x1B1 */ u8 _1B1[0x1BC - 0x1B1];
+	/* 0x1BC */ JAISeqParameter* mSeqParameterFreeHead;
+	/* 0x1C0 */ JAISeqParameter* mSeqParameterUsedHead;
+	/* 0x1C4 */ JAISeqParameter* mSeqParameterBuffer;
+	/* 0x1C8 */ JAISeParameter* mSeParameterFreeHead;
+	/* 0x1CC */ JAISeParameter* mSeParameterUsedHead;
+	/* 0x1D0 */ JAISeParameter* mSeParameterBuffer;
+	/* 0x1D4 */ JAIStreamParameter* mStreamParameterFreeHead;
+	/* 0x1D8 */ JAIStreamParameter* mStreamParameterUsedHead;
+	/* 0x1DC */ JAIStreamParameter* mStreamParameterBuffer;
+	/* 0x1E0 */ u8 _1E0[0x1EC - 0x1E0];
+	/* 0x1EC */ JAIHeapBlock* mAutoHeap;
+	/* 0x1F0 */ JAIHeapBlock* mStayHeap;
+	/* 0x1F4 */ JAIBasic* mInterface;
+	/* 0x1F8 */ u32 _1F8;
+	/* 0x1FC */ JAISeqEntry unk1FC;
+	/* 0x200 */ JAISeEntry unk200;
+	/* 0x204 */ JAIStreamEntry unk204;
+	/* 0x208 */ u8 _208[0x268 - 0x208];
+	/* 0x268 */ JAIDummyVec* mDummyVecFreeHead;
+	/* 0x26C */ JAIDummyVec* mDummyVecUsedHead;
+	/* 0x270 */ JAIDummyVec* mDummyVecBuffer;
 };
 
 #endif

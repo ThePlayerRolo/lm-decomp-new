@@ -750,7 +750,7 @@ Sato/SaEnGenUtility.cpp:
 JSystem/JAudio/JAInterface/JAIBasic.cpp:
 	.text       start:0x8018E680 end:0x80190E68
 	.ctors      start:0x8020BDA0 end:0x8020BDA4
-	.data       start:0x8038F028 end:0x8038F1E0
+	.data       start:0x8038F028 end:0x8038F080
 	.bss        start:0x803F0248 end:0x803F0260
 	.sbss       start:0x804D9270 end:0x804D9280
 	.sdata2     start:0x804DD1A0 end:0x804DD1B8

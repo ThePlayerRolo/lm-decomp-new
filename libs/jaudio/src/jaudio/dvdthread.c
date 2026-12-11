@@ -436,14 +436,14 @@ void DVDT_CheckPass(u32 owner, u32* status, Jac_DVDCallback callback)
 	call.callbackStatus = status;
 	call.callback       = callback;
 
-	DVDT_AddTask((TaskCallback)__DVDT_CheckBack, cb, 0x58);
+	DVDT_AddTask((TaskCallback)__DVDT_CheckBack, cb, sizeof(DVDCall));
 }
 
 /**
  * @TODO: Documentation
  * @note UNUSED Size: 000064
  */
-BOOL Jac_CheckFile(char* file)
+u32 Jac_CheckFile(char* file)
 {
 	static DVDFileInfo finfo;
 	char** REF_file = &file;
