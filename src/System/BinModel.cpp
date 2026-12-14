@@ -15,11 +15,11 @@ Mtx lbl_803A4BD0;
 
 BinModel::BinModel() {
     mLoadState = STATE_UNLOADED;
-    init();
+    reset();
     mFlags = 0;
 }
 
-void BinModel::init() {
+void BinModel::reset() {
     mNodeCount = 0;
 }
 
@@ -109,7 +109,7 @@ static void discLoadCallback(void* param_1, DiscFileInfo* pInfo) {
 
 BOOL BinModel::loadFromFile(const char* pFileName, u8* pBuffer, u32 bufferSize) {
     mLoadState = STATE_UNLOADED;
-    mNodeCount = 0;
+    reset();
 
     if (pFileName == nullptr) return FALSE;
 
@@ -147,7 +147,7 @@ void BinModel::load(u8* pData, u32 size) {
     }
 
     mLoadState = STATE_DATA_LOADED;
-    mNodeCount = 0;
+    reset();
     loadFromHeader();
     PSMTXIdentity(mtx);
     PSMTXCopy(mtx, mSceneGraphNodes[0]._54);

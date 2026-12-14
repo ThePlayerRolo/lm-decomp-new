@@ -151,15 +151,16 @@ public:
     };
 
     BinModel();
-    void init();
+    void reset();
+    void fn_8001CFB4(s8, s16, Mtx);
 
     void loadFromHeader();
+    void load(u8* pData, u32 size);
+    BOOL loadFromFile(const char* pFileName, u8* pBuffer = nullptr, u32 bufferSize = 0);
+
     void fn_8001D4C0();
     void fn_8001D5B8(s16);
 
-    void load(u8* pData, u32 size);
-    BOOL loadFromFile(const char* pFileName, u8* pBuffer = nullptr, u32 bufferSize = 0);
-    void fn_8001CFB4(s8, s16, Mtx);
     void loadTexture(GXTexObj*, s16 idx, u32);
 
     u8 fn_8001D7FC(s16, u32);
