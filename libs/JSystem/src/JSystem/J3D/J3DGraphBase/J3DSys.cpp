@@ -219,8 +219,7 @@ void J3DSys::drawInit()
 		u32 mtx              = j3dDefaultTexCoordInfo[i].mtx;
 		GXTexGenSrc genSrc   = (GXTexGenSrc)j3dDefaultTexCoordInfo[i].genSrc;
 		GXTexGenType genType = (GXTexGenType)j3dDefaultTexCoordInfo[i].genType;
-		GXSetTexCoordGen2((GXTexCoordID)i, genType, genSrc, mtx, GX_FALSE,
-		                  0x7d);
+		GXSetTexCoordGen((GXTexCoordID)i, genType, genSrc, mtx);
 	}
 
 	for (i = 0; i < 4; ++i) {

@@ -135,8 +135,8 @@ void loadTexGenNum(u8 id) {
 }
 
 void J3DTexCoord::load(u8 id) {
-    GXSetTexCoordGen2((GXTexCoordID)id,
-    getTexGenType(), getTexGenSrc(), getTexGenMtx(), GX_FALSE, 125);
+    GXSetTexCoordGen((GXTexCoordID)id,
+    getTexGenType(), getTexGenSrc(), getTexGenMtx());
 }
 
 void J3DTexCoord2::load(u8 id) {

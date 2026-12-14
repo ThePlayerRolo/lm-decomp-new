@@ -330,7 +330,7 @@ void J2DWindow::Texture::drawContentsTexture(int x, int y, int width,
 void J2DWindow::Texture::setTevMode(u8 opacity, JUtility::TColor black,
                                     JUtility::TColor white)
 {
-	GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x3c, 0, 0x7d);
+	GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x3c);
 	GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE,
 	              GX_AF_NONE);
 	GXSetChanMatColor(GX_COLOR0A0, (GXColor) { 0xff, 0xff, 0xff, opacity });

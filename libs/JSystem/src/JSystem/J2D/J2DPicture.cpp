@@ -468,9 +468,9 @@ void J2DPicture::setTevMode()
 {
 	u8 i;
 	for (i = 0; i < mTextureNum; ++i) {
-		GXSetTexCoordGen2((GXTexCoordID)i, GX_TG_MTX2x4, GX_TG_TEX0, 0x3c, 0,
-		                  0x7d);
+		GXSetTexCoordGen((GXTexCoordID)i, GX_TG_MTX2x4, GX_TG_TEX0, 0x3c);
 	}
+
 	GXSetNumChans(1);
 	GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_REG, GX_SRC_VTX, 0, GX_DF_NONE,
 	              GX_AF_NONE);

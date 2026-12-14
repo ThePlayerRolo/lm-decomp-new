@@ -859,6 +859,7 @@ config.libs = [
         Object(NonMatching, "System/Scenes/MovieScene.cpp"),
         Object(NonMatching, "System/Scenes/ScreenTransition.cpp"),
         Object(NonMatching, "System/Scenes/J2DTexture_k.cpp"),
+        Object(NonMatching, "System/BinModel.cpp", extra_cflags=["-sym on"]),
         Object(NonMatching, "System/GameArchives.cpp"),
         # Unsorted
         Object(NonMatching, "Unsorted/InGameFlagsUtil.cpp"),

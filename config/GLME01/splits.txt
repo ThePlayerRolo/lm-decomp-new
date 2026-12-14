@@ -181,6 +181,13 @@ System/Scenes/MovieScene.cpp:
 	.text       start:0x8000EF58 end:0x8000F094
 	.data       start:0x802FF0D0 end:0x802FF108
 
+System/BinModel.cpp:
+	.text       start:0x8001CF64 end:0x8001DE1C
+	.data       start:0x802FFAA0 end:0x802FFC10
+	.bss        start:0x803A4BD0 end:0x803A4C00
+	.sdata      start:0x804D0078 end:0x804D0088
+	.sdata2     start:0x804D9C00 end:0x804D9C28
+
 System/Scenes/ScreenTransition.cpp:
 	.text       start:0x80039464 end:0x8003A430
 	.ctors      start:0x8020BAE8 end:0x8020BAEC
