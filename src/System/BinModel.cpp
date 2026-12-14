@@ -23,7 +23,7 @@ void BinModel::reset() {
     mNodeCount = 0;
 }
 
-// https://decomp.me/scratch/x2aax
+// https://decomp.me/scratch/pqgX8
 void BinModel::fn_8001CFB4(s8 param_1, s16 param_2, Mtx pDst) {
     if (param_2 == -1) return;
 
@@ -31,22 +31,27 @@ void BinModel::fn_8001CFB4(s8 param_1, s16 param_2, Mtx pDst) {
     fn_8001D96C(param_2, mSceneGraphNodes[param_2]._54);
     mNodeCount++;
 
-    s16 nextSiblingIdx = mSceneGraphNodes[param_2].mNextSiblingIdx;
+    if (param_1 == 0) {
+        s16 nextSiblingIdx = mSceneGraphNodes[param_2].mNextSiblingIdx;
+        if (nextSiblingIdx != -1) {
+            PSMTXCopy(pDst, mSceneGraphNodes[nextSiblingIdx]._54);
+            fn_8001D96C(nextSiblingIdx, mSceneGraphNodes[nextSiblingIdx]._54);
+            mNodeCount++;
+            fn_8001CFB4(0, mSceneGraphNodes[nextSiblingIdx].mNextSiblingIdx, pDst);
+            fn_8001CFB4(0, mSceneGraphNodes[nextSiblingIdx].mFirstChildIdx, mSceneGraphNodes[nextSiblingIdx]._54);
+        }
 
-    if (param_1 == 0 && nextSiblingIdx != -1) {
-        PSMTXCopy(pDst, mSceneGraphNodes[nextSiblingIdx]._54);
-        fn_8001D96C(nextSiblingIdx, mSceneGraphNodes[nextSiblingIdx]._54);
-        mNodeCount++;
-        fn_8001CFB4(0, mSceneGraphNodes[nextSiblingIdx].mNextSiblingIdx, pDst);
-        fn_8001CFB4(0, mSceneGraphNodes[nextSiblingIdx].mFirstChildIdx, mSceneGraphNodes[nextSiblingIdx]._54);
     }
 
     s16 firstChildIdx = mSceneGraphNodes[param_2].mFirstChildIdx;
+    MtxPtr parentMtx = mSceneGraphNodes[param_2]._54;
+
     if (firstChildIdx != -1) {
-        PSMTXCopy(pDst, mSceneGraphNodes[param_2]._54);
+        PSMTXCopy(parentMtx, mSceneGraphNodes[firstChildIdx]._54);
         fn_8001D96C(firstChildIdx, mSceneGraphNodes[firstChildIdx]._54);
         mNodeCount++;
-        fn_8001CFB4(0, mSceneGraphNodes[firstChildIdx].mNextSiblingIdx, mSceneGraphNodes[firstChildIdx]._54);
+
+        fn_8001CFB4(0, mSceneGraphNodes[firstChildIdx].mNextSiblingIdx, parentMtx);
         fn_8001CFB4(0, mSceneGraphNodes[firstChildIdx].mFirstChildIdx, mSceneGraphNodes[firstChildIdx]._54);
     }
 }
