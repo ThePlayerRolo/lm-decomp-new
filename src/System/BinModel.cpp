@@ -13,47 +13,6 @@ extern bool lbl_804D8230;
 
 Mtx lbl_803A4BD0;
 
-GXVtxDescList lbl_802FFAA0[22] = {
-    {GX_VA_PNMTXIDX, GX_NONE},
-    {GX_VA_TEX0MTXIDX, GX_NONE},
-    {GX_VA_TEX1MTXIDX, GX_NONE},
-    {GX_VA_TEX2MTXIDX, GX_NONE},
-    {GX_VA_TEX3MTXIDX, GX_NONE},
-    {GX_VA_TEX4MTXIDX, GX_NONE},
-    {GX_VA_TEX5MTXIDX, GX_NONE},
-    {GX_VA_TEX6MTXIDX, GX_NONE},
-    {GX_VA_TEX7MTXIDX, GX_NONE},
-    {GX_VA_POS, GX_INDEX16},
-    {GX_VA_NRM, GX_INDEX16},
-    {GX_VA_CLR0, GX_INDEX16},
-    {GX_VA_CLR1, GX_NONE},
-    {GX_VA_TEX0, GX_INDEX16},
-    {GX_VA_TEX1, GX_INDEX16},
-    {GX_VA_TEX2, GX_INDEX16},
-    {GX_VA_TEX3, GX_INDEX16},
-    {GX_VA_TEX4, GX_INDEX16},
-    {GX_VA_TEX5, GX_INDEX16},
-    {GX_VA_TEX6, GX_INDEX16},
-    {GX_VA_TEX7, GX_INDEX16},
-    {GX_VA_NULL, GX_NONE},
-
-};
-
-GXVtxAttrFmtList lbl_802FFB50[12] = {
-    {GX_VA_POS, GX_CLR_RGBA, GX_RGBA4, 0},
-    {GX_VA_NRM, GX_CLR_RGB, GX_F32, 0},
-    {GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0},
-    {GX_VA_TEX0, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_TEX1, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_TEX2, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_TEX3, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_TEX4, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_TEX5, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_TEX6, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_TEX7, GX_CLR_RGBA, GX_F32, 0},
-    {GX_VA_NULL, GX_CLR_RGBA, GX_F32, 0},
-};
-
 BinModel::BinModel() {
     mLoadState = STATE_UNLOADED;
     init();
@@ -203,10 +162,51 @@ void BinModel::load(u8* pData, u32 size) {
 }
 
 void BinModel::fn_8001D4C0() {
+    static GXVtxDescList defaultVtxDesc[22] = {
+        {GX_VA_PNMTXIDX, GX_NONE},
+        {GX_VA_TEX0MTXIDX, GX_NONE},
+        {GX_VA_TEX1MTXIDX, GX_NONE},
+        {GX_VA_TEX2MTXIDX, GX_NONE},
+        {GX_VA_TEX3MTXIDX, GX_NONE},
+        {GX_VA_TEX4MTXIDX, GX_NONE},
+        {GX_VA_TEX5MTXIDX, GX_NONE},
+        {GX_VA_TEX6MTXIDX, GX_NONE},
+        {GX_VA_TEX7MTXIDX, GX_NONE},
+        {GX_VA_POS, GX_INDEX16},
+        {GX_VA_NRM, GX_INDEX16},
+        {GX_VA_CLR0, GX_INDEX16},
+        {GX_VA_CLR1, GX_NONE},
+        {GX_VA_TEX0, GX_INDEX16},
+        {GX_VA_TEX1, GX_INDEX16},
+        {GX_VA_TEX2, GX_INDEX16},
+        {GX_VA_TEX3, GX_INDEX16},
+        {GX_VA_TEX4, GX_INDEX16},
+        {GX_VA_TEX5, GX_INDEX16},
+        {GX_VA_TEX6, GX_INDEX16},
+        {GX_VA_TEX7, GX_INDEX16},
+        {GX_VA_NULL, GX_NONE},
+
+    };
+
+    static GXVtxAttrFmtList defaultAttrFmt[12] = {
+        {GX_VA_POS, GX_CLR_RGBA, GX_RGBA4, 0},
+        {GX_VA_NRM, GX_CLR_RGB, GX_F32, 0},
+        {GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0},
+        {GX_VA_TEX0, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_TEX1, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_TEX2, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_TEX3, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_TEX4, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_TEX5, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_TEX6, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_TEX7, GX_CLR_RGBA, GX_F32, 0},
+        {GX_VA_NULL, GX_CLR_RGBA, GX_F32, 0},
+    };
+
     Header* header = getHeader();
 
-    GXSetVtxDescv(lbl_802FFAA0);
-    GXSetVtxAttrFmtv(GX_VTXFMT0, lbl_802FFB50);
+    GXSetVtxDescv(defaultVtxDesc);
+    GXSetVtxAttrFmtv(GX_VTXFMT0, defaultAttrFmt);
 
     if ((header->mFlags & Header::FLAG_F32_POSITION) != 0) {
         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
