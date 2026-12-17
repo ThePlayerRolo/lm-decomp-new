@@ -17,7 +17,6 @@ extern void fn_80188714(void*);
 extern void fn_80188638();
 extern bool fn_80188740();
 extern void fn_8005FD80();
-extern void fn_8003EB44();
 
 // SceneManager calls these, unsure of types/args
 extern u8 fn_8018A8B4();

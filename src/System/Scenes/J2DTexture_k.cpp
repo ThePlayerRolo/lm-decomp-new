@@ -136,3 +136,46 @@ void J2DTexture_k::draw_8003B43C(s32 x, s32 y, s32 w, s32 h, u32 color1, u32 col
 
     draw_8003AFEC(x, y, w, h, color1, color2, color3, color4);
 }
+
+void J2DTextureAlphaController::init(J2DTexture_k* pTexture, s16 param_2, u8 param_3) {
+    mTexture = pTexture;
+
+    initInternal(param_2, param_3);
+}
+
+void J2DTextureAlphaController::initInternal(s16 param_1, u8 param_2) {
+    _4 = param_2;
+    _6 = param_1;
+    _8 = param_2;
+}
+
+void J2DTextureAlphaController::fn_8003B560() {
+    _4 += _6;
+
+    s32 val = _4;
+    val -= ((_4 / get_8Squared()) * get_8Squared());
+
+
+    mTexture->setAlpha(val < _8 ? val : (get_8Squared() - 1) - val);
+
+    if (_4 > get_8Squared()) {
+        _4 -= get_8Squared();
+    }
+}
+
+void J2DTextureAlphaController::fn_8003B5C8(u8 param_1) {
+    _4++;
+    _4 %= 210;
+
+    s32 alpha = _4;
+
+    if (alpha < 60) {
+        alpha = (alpha * param_1) / 60;
+    } else if (alpha < 120) {
+        alpha = param_1;
+    } else {
+        alpha = (param_1 * (210 - alpha)) / 90;
+    }
+
+    mTexture->setAlpha(alpha);
+}

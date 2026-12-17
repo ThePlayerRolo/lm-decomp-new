@@ -11,6 +11,7 @@ extract:
       header: staticdata_usa_arc.inc
       header_type: raw
 
-    - symbol: lbl_80306560
-      binary: lbl_80306560.bfn
-      header: lbl_80306560.inc
+    - symbol: sTextFontRes
+      binary: sTextFontRes.bfn
+      header: sTextFontRes.inc
+      header_type: raw

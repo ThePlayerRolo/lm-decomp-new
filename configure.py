@@ -861,6 +861,8 @@ config.libs = [
         Object(NonMatching, "System/Scenes/J2DTexture_k.cpp"),
         Object(NonMatching, "System/BinModel.cpp", extra_cflags=["-sym on"]),
         Object(NonMatching, "System/GameArchives.cpp"),
+        Object(NonMatching, "System/TextFont.cpp"),
+        Object(NonMatching, "System/dataselect.cpp"),
         # Unsorted
         Object(NonMatching, "Unsorted/InGameFlagsUtil.cpp"),
         Object(NonMatching, "Unsorted/MoveObj.cpp"),

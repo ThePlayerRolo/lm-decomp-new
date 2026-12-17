@@ -13,6 +13,7 @@
 #include "System/Memory.hpp"
 #include "System/BackgroundTask.hpp"
 #include "System/DiscFile.hpp"
+#include "System/TextFont.hpp"
 #include "System/Yay0.hpp"
 #include "System/DisplayUtil.hpp"
 #include "System/ResetGX.hpp"
@@ -134,7 +135,7 @@ namespace BootScene {
         Camera::defaultCamera();
         fn_8005FD80();
         setCurHeapGroupId(8);
-        fn_8003EB44();
+        initTextFont();
         setCurHeapGroupId(26);
         lbl_804D8118 = 0;
         lbl_804D811C = 0.0f;
